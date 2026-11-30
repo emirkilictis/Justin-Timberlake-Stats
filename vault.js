@@ -773,6 +773,20 @@ function getBadgeHTML(certValue, _isLive = false, isDiamondActive = false, platC
     return html;
 }
 
+// RIAA'da 10× Platin = Diamond. Vault ödülü "10x Platinum" diye saklıyor
+// (sicildeki yazımla aynı, parseCertString de bunu okuyor); yalnızca rozet
+// metni Diamond'a çevriliyor, ünite hesabına dokunulmuyor. 10×'tan büyükse
+// rozetin altında platin karşılığı da yazılır (getBadgeHTML platCount).
+function usCertBadgeHTML(value) {
+    const m = /^(\d+)x Platinum$/i.exec(certLabel(value) || '');
+    const n = m ? Number(m[1]) : 0;
+    if (n >= 10) {
+        const label = n >= 20 ? `${Math.floor(n / 10)}x Diamond` : 'Diamond';
+        return getBadgeHTML(label, false, true, n);
+    }
+    return getBadgeHTML(value);
+}
+
 // ── 4. RENDER ENGINE ──
 
 function computeAllData() {
@@ -1135,7 +1149,7 @@ function renderTables() {
                 <td class="text-center">
                     ${getBadgeHTML(usLiveObj.label, false, usLiveObj.isDiamond, usLiveObj.platCount)}
                 </td>
-                <td class="text-center">${getBadgeHTML(a.official_certifications?.USA)}</td>
+                <td class="text-center">${usCertBadgeHTML(a.official_certifications?.USA)}</td>
                 ${usRawCell(a)}
                 <td class="text-center">${getBadgeHTML(a.official_certifications?.UK)}</td>
                 <td class="text-center">${getBadgeHTML(a.official_certifications?.Brazil)}</td>
@@ -1171,7 +1185,7 @@ function renderTables() {
                 <td class="text-center">
                     ${getBadgeHTML(usLiveObj.label, false, usLiveObj.isDiamond, usLiveObj.platCount)}
                 </td>
-                <td class="text-center">${getBadgeHTML(s.official_certifications?.USA)}</td>
+                <td class="text-center">${usCertBadgeHTML(s.official_certifications?.USA)}</td>
                 ${usRawCell(s)}
                 <td class="text-center">${getBadgeHTML(s.official_certifications?.UK)}</td>
                 <td class="text-center">${getBadgeHTML(s.official_certifications?.Brazil)}</td>
