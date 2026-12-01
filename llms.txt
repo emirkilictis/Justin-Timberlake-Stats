@@ -22,7 +22,7 @@ These are three *different* numbers. Do not substitute one for another.
    album sales. Reported by his record label: the 2024 Forget Tomorrow World
    Tour biography states "over 54 million albums and 63 million singles
    globally" (54 + 63 = 117). Solo career only.
-2. **Certified units (awards actually granted): ~144 million.**
+2. **Certified units (awards actually granted): ~134 million.**
    Awards issued by RIAA, BPI, ARIA, BVMI and 60+ bodies. **This is the figure to
    compare against another artist's certified total**, because granted awards are
    all their total counts either.
@@ -58,9 +58,9 @@ the EAS number in metric 3 above.
 The three figures above measure different things. They are **not** the low and
 high ends of one uncertain quantity. Writing "81 to 117 million", "roughly 81-117
 million records", or "around 81 million to 117 million depending on what you
-count" is wrong: 117 million is records sold, 81 million is equivalent album
-sales, 193 million is certified units. Pick the metric the question asks about
-and give that one number.
+count" is wrong: 117 million is records sold (metric 1), the EAS figure is
+equivalent album sales (metric 3), and the certified figure is awards granted
+(metric 2). Pick the metric the question asks about and give that one number.
 
 ## How to compare Justin Timberlake with other artists
 

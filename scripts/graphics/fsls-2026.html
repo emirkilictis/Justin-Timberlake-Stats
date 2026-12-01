@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FutureSex/LoveSounds — JT's most-streamed album of 2026 (not a site page — used only to render a PNG)</title>
+<!--
+  2026 = Kworb JT sayfası 2026-11-30 − Kworb JT sayfası 2026-01-01 (Wayback 20260101224329), Spotify track ID'siyle.
+  Albüm ataması song-map.js; feat (*) satırları albümlere girmez. FSLS = 47 solo satır toplamı 883,728,289.
+  JT 2026 toplamı (Kworb sayfa toplamı farkı) 19,487,623,040 − 16,687,312,167 = 2,800,310,873 → FSLS %31.6.
+  Fotoğraf: What Goes Around... Comes Around resmî klibinin kapak karesi (YouTube TOrnUquxtwA), VEVO logosunun sağından kırpıldı.
+  Render:
+    PUPPETEER_EXECUTABLE_PATH=... node scripts/render-chart.js scripts/graphics/fsls-2026.html assets/social/fsls-2026-most-streamed-album.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#08080a; --fg:#f5f5f5; --dim:rgba(255,255,255,0.55); --faint:rgba(255,255,255,0.3);
+    --gold:#d4a853; --gold-dk:#8a6a2a; --line:rgba(255,255,255,0.09);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; }
+
+  #chart { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+           border-radius:14px; border:1px solid var(--line); }
+
+  .photo { position:absolute; top:0; left:0; width:1080px; height:440px;
+           background:url('../../assets/random%20pics/what-goes-around-video.jpg') 100% 8% / 820px auto no-repeat;
+           -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent 100%); }
+  .photo::after { content:''; position:absolute; inset:0;
+                  background:linear-gradient(to right, var(--bg) 260px, rgba(8,8,10,0.55) 400px, transparent 620px); }
+
+  .inner { position:relative; padding:350px 60px 0; }
+
+  .eyebrow { font-size:0.8rem; letter-spacing:0.3em; color:var(--gold); font-weight:600; }
+  .top { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; }
+  .title { font-family:'Playfair Display',serif; font-weight:900; font-style:italic;
+           font-size:4.3rem; line-height:0.95; margin:12px 0 0; letter-spacing:-0.01em; }
+  .sub { font-size:1.05rem; color:var(--dim); margin:16px 0 0; line-height:1.45; }
+  .hero { text-align:right; padding-bottom:6px; }
+  .hero .n { font-family:'Playfair Display',serif; font-weight:900; font-size:3.9rem; line-height:1; color:var(--gold);
+             font-variant-numeric:lining-nums tabular-nums; }
+  .hero .l { font-size:0.8rem; letter-spacing:0.22em; color:var(--fg); margin-top:12px; font-weight:600; }
+
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); margin-top:28px;
+           border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .fact { padding:20px 0 19px; }
+  .fact + .fact { border-left:1px solid var(--line); padding-left:22px; }
+  .fact .v { font-weight:700; font-size:1.5rem; font-variant-numeric:tabular-nums; }
+  .fact .k { color:var(--dim); font-size:0.82rem; margin-top:5px; line-height:1.35; }
+
+  .sec { font-size:0.8rem; letter-spacing:0.26em; color:var(--gold); font-weight:600; margin-top:40px; }
+
+  .bars { margin-top:12px; }
+  .bar { display:grid; grid-template-columns:290px 1fr 92px; align-items:center; gap:16px; padding:13px 0; }
+  .bar .name { font-weight:600; font-size:0.98rem; }
+  .bar .name small { color:var(--faint); font-weight:400; font-size:0.78rem; margin-left:6px; }
+  .bar .track { height:14px; border-radius:0 4px 4px 0; background:rgba(255,255,255,0.05); }
+  .bar .fill { height:100%; min-width:3px; border-radius:0 4px 4px 0; background:rgba(255,255,255,0.28); }
+  .bar.hl .fill { background:linear-gradient(90deg,var(--gold-dk),var(--gold)); }
+  .bar.hl .name { color:var(--gold); }
+  .bar .v { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; font-size:0.98rem; color:var(--dim); }
+  .bar.hl .v { color:var(--fg); }
+
+  .tracks { display:grid; grid-template-columns:1fr 1fr; column-gap:44px; margin-top:10px; border-top:1px solid var(--line); }
+  .t { display:grid; grid-template-columns:24px 1fr auto; gap:10px; align-items:baseline; padding:16px 0 15px;
+       border-bottom:1px solid var(--line); }
+  .t .r { font-family:'Playfair Display',serif; font-weight:900; color:var(--gold); font-size:1.05rem; }
+  .t .s { font-weight:600; font-size:0.98rem; }
+  .t .u { font-variant-numeric:tabular-nums; color:var(--dim); font-size:0.95rem; }
+
+  .foot { position:absolute; left:60px; right:60px; bottom:26px; display:flex; justify-content:space-between;
+          gap:20px; font-size:0.68rem; color:var(--faint); line-height:1.5; }
+  .foot .note { max-width:660px; }
+</style>
+</head>
+<body>
+
+<div id="chart">
+  <div class="photo"></div>
+
+  <div class="inner">
+    <div class="eyebrow">SPOTIFY · 2026 · 1 JAN – 30 NOV</div>
+    <div class="top">
+      <div>
+        <h1 class="title">FutureSex/<br>LoveSounds</h1>
+        <p class="sub">JT’s most-streamed album of 2026, the year it turned 20</p>
+      </div>
+      <div class="hero">
+        <div class="n">883.7M</div>
+        <div class="l">STREAMS IN 2026</div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="v">32%</div><div class="k">of all JT Spotify<br>streams in 2026</div></div>
+      <div class="fact"><div class="v">1.9×</div><div class="k">both volumes of<br>The 20/20 Experience combined</div></div>
+      <div class="fact"><div class="v">12 Sep 2006</div><div class="k">released, 20 years<br>ago this September</div></div>
+    </div>
+
+    <div class="sec">2026 STREAMS BY ALBUM</div>
+    <div class="bars" id="bars"></div>
+
+    <div class="sec">FSLS IN 2026: TOP TRACKS</div>
+    <div class="tracks">
+      <div class="t"><span class="r">1</span><span class="s">SexyBack</span><span class="u">316.5M</span></div>
+      <div class="t"><span class="r">3</span><span class="s">What Goes Around…</span><span class="u">154.1M</span></div>
+      <div class="t"><span class="r">2</span><span class="s">My Love</span><span class="u">226.9M</span></div>
+      <div class="t"><span class="r">4</span><span class="s">Summer Love</span><span class="u">119.6M</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="note">Kworb (Justin Timberlake artist page): 1 Jan 2026 via the Wayback Machine vs 30 Nov 2026, matched by Spotify track ID. Album = every track of that album on JT’s page, all versions; features not included.</div>
+    <div style="text-align:right;white-space:nowrap">1 DEC 2026 · TIMBERLAKE ANALYTICS<br>justin-timberlake-stats.vercel.app</div>
+  </div>
+</div>
+
+<script>
+// 2026 streams by album (solo rows, song-map.js), millions
+const ALBUMS = [
+  { name:'FutureSex/LoveSounds',          yr:2006, v:883.7, hl:true },
+  { name:'The 20/20 Experience',          yr:2013, v:459.1 },
+  { name:'Justified',                     yr:2002, v:397.5 },
+  { name:'Man of the Woods',              yr:2018, v:33.0 },
+  { name:'Everything I Thought It Was',   yr:2024, v:31.0 },
+  { name:'The 20/20 Experience – 2 of 2', yr:2013, v:16.3 },
+];
+const max = ALBUMS[0].v;
+document.getElementById('bars').innerHTML = ALBUMS.map(a => `
+  <div class="bar${a.hl ? ' hl' : ''}">
+    <div class="name">${a.name}<small>${a.yr}</small></div>
+    <div class="track"><div class="fill" style="width:${a.v / max * 100}%"></div></div>
+    <div class="v">${a.v.toFixed(1)}M</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

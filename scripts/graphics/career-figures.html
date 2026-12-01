@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Justin Timberlake by the numbers — records sold, certified, certified + eligible (not a site page — used only to render a PNG)</title>
+<!--
+  Kaynak (2026-12-01, canlı vault.html "Country Summary" + "Two cuts of the same total"):
+    Certified + eligible  210,736,545
+    Certified only        133,736,545
+    Certified outside USA  56,636,545  (ABD zil sesi hariç; Kanada vb. zil sesi dahil)
+    USA eligible          148,000,000  (albüm 19M + single 129M)
+    USA certified          71,000,000  (albüm 14M + single 57M)
+    ABD zil sesi (mastertone) ödülleri = 133,736,545 − 71,000,000 − 56,636,545 = 6,100,000
+      → USA certified toplam 77,100,000 · USA eligible toplam 154,100,000
+  Records sold 117M: 2024 Forget Tomorrow World Tour biyografisi, "over 54 million albums and 63 million singles globally".
+    ABD/ABD dışı ayrımı yok — dünya rakamı olarak yazıldı.
+  ABD dışı ödül alınan pazar sayısı: data/vault.json'dan 26.
+  Renkler (USA #b8892f, Outside #4a86e8) dataviz validate_palette.js dark/#08080a: tüm kontroller PASS.
+  Fotoğraf: Suit & Tie resmî klibi (YouTube IsUsVbTj2AY) maxres2 karesi, siyah bantlar dışından kırpıldı.
+  Render:
+    PUPPETEER_EXECUTABLE_PATH=... node scripts/render-chart.js scripts/graphics/career-figures.html assets/social/career-figures-2026-12.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#08080a; --fg:#f5f5f5; --dim:rgba(255,255,255,0.55); --faint:rgba(255,255,255,0.3);
+    --gold:#d4a853; --line:rgba(255,255,255,0.09);
+    --us:#b8892f; --ww:#4a86e8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; }
+
+  #chart { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+           border-radius:14px; border:1px solid var(--line); }
+
+  .photo { position:absolute; top:0; left:0; width:1080px; height:400px;
+           background:url('../../assets/random%20pics/suit-and-tie-video.jpg') 100% 10% / 780px auto no-repeat;
+           -webkit-mask-image:linear-gradient(to bottom, #000 58%, transparent 100%); }
+  .photo::after { content:''; position:absolute; inset:0;
+                  background:linear-gradient(to right, var(--bg) 300px, rgba(8,8,10,0.55) 430px, transparent 640px); }
+
+  .inner { position:relative; padding:270px 60px 0; }
+  .eyebrow { font-size:0.8rem; letter-spacing:0.3em; color:var(--gold); font-weight:600; }
+  .title { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; font-size:4.6rem;
+           line-height:0.95; margin:12px 0 0; }
+  .title small { display:block; font-size:0.5em; font-style:italic; color:var(--dim); margin-top:8px; }
+
+  .stat { margin-top:52px; padding-top:30px; border-top:1px solid var(--line); }
+  .stat:first-of-type { margin-top:48px; }
+  .row1 { display:flex; justify-content:space-between; align-items:baseline; gap:20px; }
+  .lab { font-size:0.85rem; letter-spacing:0.24em; font-weight:700; }
+  .lab small { display:block; letter-spacing:0.02em; font-weight:400; font-size:0.85rem; color:var(--dim); margin-top:6px; }
+  .big { font-family:'Playfair Display',serif; font-weight:900; font-size:4rem; line-height:1;
+         font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+
+  .split { display:flex; gap:2px; height:18px; margin-top:22px; }
+  .seg { height:100%; }
+  .seg.us { background:var(--us); border-radius:4px 0 0 4px; }
+  .seg.ww { background:var(--ww); border-radius:0 4px 4px 0; }
+  .seg.one { background:rgba(255,255,255,0.32); border-radius:4px; }
+  .legend { display:flex; justify-content:space-between; margin-top:14px; gap:20px; }
+  .lg { font-size:1.02rem; }
+  .lg .k { display:inline-flex; align-items:center; gap:8px; color:var(--dim); }
+  .lg .k i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .lg .v { font-weight:700; font-variant-numeric:tabular-nums; margin-left:10px; color:var(--fg); }
+  .lg .p { color:var(--faint); margin-left:6px; font-size:0.85rem; }
+  .lg.r { text-align:right; }
+
+  .foot { position:absolute; left:60px; right:60px; bottom:26px; display:flex; justify-content:space-between;
+          gap:20px; font-size:0.68rem; color:var(--faint); line-height:1.5; }
+  .foot .note { max-width:680px; }
+</style>
+</head>
+<body>
+
+<div id="chart">
+  <div class="photo"></div>
+
+  <div class="inner">
+    <div class="eyebrow">JUSTIN TIMBERLAKE · SOLO CAREER</div>
+    <h1 class="title">By the numbers<small>as of December 2026</small></h1>
+
+    <div class="stat">
+      <div class="row1">
+        <div class="lab">RECORDS SOLD<small>54M albums + 63M singles, worldwide</small></div>
+        <div class="big">117,000,000</div>
+      </div>
+      <div class="split"><div class="seg one" style="flex:1"></div></div>
+      <div class="legend">
+        <div class="lg"><span class="k">Worldwide · RCA tour biography (2024)</span></div>
+      </div>
+    </div>
+
+    <div class="stat" id="cert"></div>
+    <div class="stat" id="elig"></div>
+  </div>
+
+  <div class="foot">
+    <div class="note">Certified = awards granted by the RIAA and certifying bodies in 26+ other markets; units = level × each body’s threshold. Eligible = US units that already qualify for RIAA certification by Timberlake Analytics’ estimate (sales + streams) but haven’t been awarded. US figures include 6.1M in RIAA mastertone awards.</div>
+    <div style="text-align:right;white-space:nowrap">1 DEC 2026 · TIMBERLAKE ANALYTICS<br>justin-timberlake-stats.vercel.app</div>
+  </div>
+</div>
+
+<script>
+const fmt = n => n.toLocaleString('en-US');
+const OUTSIDE = 56636545;
+const STATS = [
+  { id:'cert', label:'CERTIFIED UNITS', sub:'Awards granted', us:77100000,  usLabel:'USA (RIAA)' },
+  { id:'elig', label:'CERTIFIED + ELIGIBLE UNITS', sub:'Awards granted + US units already eligible', us:154100000, usLabel:'USA (certified + eligible)' },
+];
+for (const s of STATS) {
+  const total = s.us + OUTSIDE;
+  const pu = Math.round(s.us / total * 100), pw = 100 - pu;
+  document.getElementById(s.id).innerHTML = `
+    <div class="row1">
+      <div class="lab">${s.label}<small>${s.sub}</small></div>
+      <div class="big">${fmt(total)}</div>
+    </div>
+    <div class="split">
+      <div class="seg us" style="flex:${s.us}"></div>
+      <div class="seg ww" style="flex:${OUTSIDE}"></div>
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="k"><i style="background:var(--us)"></i>${s.usLabel}</span><span class="v">${fmt(s.us)}</span><span class="p">${pu}%</span></div>
+      <div class="lg r"><span class="k"><i style="background:var(--ww)"></i>Outside the USA · 26+ markets</span><span class="v">${fmt(OUTSIDE)}</span><span class="p">${pw}%</span></div>
+    </div>`;
+}
+</script>
+</body>
+</html>
