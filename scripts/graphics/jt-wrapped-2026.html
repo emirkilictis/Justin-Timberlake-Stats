@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JT Wrapped 2026 — Spotify streams so far + year-end projection (not a site page — used only to render a PNG)</title>
+<!--
+  Dönem: 2026-01-01 → 2026-11-30 (333 gün). Kapsam = streams sayfasıyla aynı: JT Kworb sayfası + four-minutes.js + missing-tracks.js.
+  2026 toplamı 2,892,902,320 =
+  (a) JT Kworb sayfası (Wayback 20260101224329 → 30 Kasım) parça parça = 2,837,106,415:
+    ID eşleşen satırların farkı + ID'si yıl içinde değişenler başlıktan eşleşmiş (Give It To Me, Bounce, Love Sex Magic,
+    Release, Work It) = 2,835,531,767; 1 Ocak'ta olmayan yeni satırlar (House Music, Until the End of Time remix) = 1,574,648.
+    Sayfa toplamı farkı (2,800,310,873) kullanılmaz: yıl içinde sayfadan kaldırılan satırların ~31M'lik toplamı ondan düşüyor.
+  (b) 4 Minutes, JT sayfasında olmayan 4 sürüm (Madonna sayfası; 1 Ocak = Wayback 2025-12-28 ve 2026-01-02 kopyaları arasında doğrusal) = 49,593,065
+  (c) missing-tracks.js, 30 Kasım'da JT sayfasında olmayanlar (30 Kasım = SpotifyStreams dashboard):
+      1 Ocak'ı JT Wayback sayfasında ölçülmüş 7 parça (Love Train, Holiday, Holla-Day, Double-Down, History of Rap, The Nature, Family - Demo) = 4,040,240
+      1 Ocak'ı olmayan 15 parça, dashboard geçmişinin ilk 30 günlük hızıyla geriye = 2,162,600 (TAHMİN; 3-Way 1.28M, Friend Medley 0.64M, gerisi küçük)
+  Günlük ortalama 2,892,902,320 / 333 = 8,687,394 → dakikada 6,033.
+  Solo ~2,048.6M (%71) · feat ~844.3M (%29): Kworb (*) 793.4M + 4 Minutes ek sürümleri + History of Rap, The Nature, 3-Way.
+  Bugünkü günlük hız 7,918,291 = Kworb JT 7,773,360 + 4 Minutes ek 129,208 + Kworb dışı 15,723 (dashboard 7 günlük ort.).
+  Yıl sonu: +31 gün × 7,918,291 → 3,138,369,341 · +31 gün × 2026 ortalaması → 3,162,211,534.
+    3B için 107,097,680 gerekli → 12.3–13.5 gün → 12–14 Aralık.
+  Fotoğraf: kullanıcının verdiği 2024 (Everything I Thought It Was dönemi) fotoğraf çekimi karesi → assets/random pics/jt-2024-car.jpg.
+  Render:
+    PUPPETEER_EXECUTABLE_PATH=... node scripts/render-chart.js scripts/graphics/jt-wrapped-2026.html assets/social/jt-wrapped-2026.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#08080a; --fg:#f5f5f5; --dim:rgba(255,255,255,0.55); --faint:rgba(255,255,255,0.3);
+    --gold:#d4a853; --gold-dk:#8a6a2a; --line:rgba(255,255,255,0.09);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; }
+
+  #chart { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+           border-radius:14px; border:1px solid var(--line); }
+
+  /* face sits left in this photo, so the title moves right over the darkened windscreen */
+  .photo { position:absolute; top:0; left:0; width:1080px; height:440px;
+           background:url('../../assets/random%20pics/jt-2024-car.jpg') 0 -110px / 1080px auto no-repeat;
+           -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .photo::after { content:''; position:absolute; inset:0;
+                  background:linear-gradient(to left, rgba(8,8,10,0.92) 0, rgba(8,8,10,0.75) 300px, transparent 560px); }
+
+  .inner { position:relative; padding:120px 60px 0; }
+  .head { text-align:right; }
+  .eyebrow { font-size:0.8rem; letter-spacing:0.3em; color:var(--gold); font-weight:600; }
+  .title { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; font-size:5.2rem;
+           line-height:0.92; margin:14px 0 0; text-shadow:0 2px 18px rgba(0,0,0,0.5); }
+
+  .hero { margin-top:150px; }
+  .hero .l { font-size:0.82rem; letter-spacing:0.26em; font-weight:700; }
+  .hero .n { font-family:'Playfair Display',serif; font-weight:900; font-size:6rem; line-height:1; color:var(--gold);
+             font-variant-numeric:lining-nums tabular-nums; margin-top:10px; letter-spacing:-0.01em; }
+  .hero .s { font-size:1.05rem; color:var(--dim); margin-top:12px; }
+  .hero .s b { color:var(--fg); font-weight:600; }
+
+  /* projection */
+  .proj { margin-top:30px; padding:22px 0 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .proj-top { display:flex; justify-content:space-between; align-items:baseline; }
+  .proj-top .k { font-size:0.8rem; letter-spacing:0.24em; color:var(--gold); font-weight:600; }
+  .proj-top .v { font-weight:700; font-size:1.6rem; font-variant-numeric:tabular-nums; }
+  .proj-top .v small { font-size:0.8rem; color:var(--dim); font-weight:500; margin-left:8px; letter-spacing:0.06em; }
+  .bar { position:relative; height:18px; margin-top:34px; border-radius:4px; background:rgba(255,255,255,0.06); }
+  .bar .done { position:absolute; left:0; top:0; bottom:0; border-radius:4px 0 0 4px;
+               background:linear-gradient(90deg,var(--gold-dk),var(--gold)); }
+  .bar .rest { position:absolute; top:0; bottom:0;
+               background:repeating-linear-gradient(135deg, rgba(212,168,83,0.55) 0 4px, rgba(212,168,83,0.18) 4px 8px); }
+  .bar .range { position:absolute; top:-4px; bottom:-4px; border-left:2px solid var(--gold); border-right:2px solid var(--gold); }
+  .mark { position:absolute; top:-30px; bottom:-8px; width:0; border-left:2px dashed rgba(255,255,255,0.75); }
+  .mark span { position:absolute; right:8px; top:-2px; white-space:nowrap; font-size:0.78rem; font-weight:600; letter-spacing:0.08em; }
+  .axis { position:relative; height:18px; margin-top:10px; font-size:0.78rem; color:var(--dim); }
+  .axis span { position:absolute; top:0; white-space:nowrap; }
+  .axis b { color:var(--fg); font-weight:600; }
+
+  /* top songs */
+  .sec { font-size:0.8rem; letter-spacing:0.26em; color:var(--gold); font-weight:600; margin-top:28px; }
+  .songs { margin-top:8px; }
+  .song { display:grid; grid-template-columns:34px 1fr auto; align-items:baseline; gap:10px; padding:10px 0 9px;
+          border-bottom:1px solid var(--line); }
+  .song .r { font-family:'Playfair Display',serif; font-weight:900; color:var(--gold); font-size:1.25rem; }
+  .song .t { font-weight:600; font-size:1.08rem; }
+  .song .t small { color:var(--faint); font-weight:400; font-size:0.85rem; margin-left:8px; }
+  .song .u { font-variant-numeric:tabular-nums; font-weight:600; font-size:1.05rem; }
+
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); margin-top:24px; border-top:1px solid var(--line); }
+  .card { padding:16px 0 0; }
+  .card + .card { border-left:1px solid var(--line); padding-left:22px; }
+  .card .k { font-size:0.7rem; letter-spacing:0.22em; color:var(--dim); font-weight:600; }
+  .card .v { font-weight:700; font-size:1.3rem; margin-top:8px; }
+  .card .s { color:var(--dim); font-size:0.85rem; margin-top:4px; }
+
+  .foot { position:absolute; left:60px; right:60px; bottom:26px; display:flex; justify-content:space-between;
+          gap:20px; font-size:0.68rem; color:var(--faint); line-height:1.5; }
+  .foot .note { max-width:680px; }
+</style>
+</head>
+<body>
+
+<div id="chart">
+  <div class="photo"></div>
+
+  <div class="inner">
+    <div class="head">
+      <div class="eyebrow">SPOTIFY · 1 JAN – 30 NOV 2026</div>
+      <h1 class="title">JT Wrapped<br>2026</h1>
+    </div>
+
+    <div class="hero">
+      <div class="l">STREAMS IN 2026 SO FAR</div>
+      <div class="n">2,892,902,320</div>
+      <div class="s"><b>8.7M</b> a day · <b>6,033</b> every minute</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div class="k">PROJECTED FULL YEAR</div>
+        <div class="v">3.14–3.16B<small>BY 31 DEC</small></div>
+      </div>
+      <div class="bar" id="bar"></div>
+      <div class="axis" id="axis"></div>
+    </div>
+
+    <div class="sec">TOP SONGS OF 2026</div>
+    <div class="songs">
+      <div class="song"><span class="r">1</span><span class="t">SexyBack</span><span class="u">316.5M</span></div>
+      <div class="song"><span class="r">2</span><span class="t">Mirrors</span><span class="u">311.1M</span></div>
+      <div class="song"><span class="r">3</span><span class="t">Rock Your Body</span><span class="u">229.9M</span></div>
+      <div class="song"><span class="r">4</span><span class="t">My Love<small>feat. T.I.</small></span><span class="u">226.9M</span></div>
+      <div class="song"><span class="r">5</span><span class="t">Ayo Technology<small>50 Cent feat. JT &amp; Timbaland</small></span><span class="u">154.3M</span></div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="k">TOP ALBUM</div><div class="v">FutureSex/LoveSounds</div><div class="s">883.7M · 31% of JT’s 2026</div></div>
+      <div class="card"><div class="k">SOLO · FEATURES</div><div class="v">71% · 29%</div><div class="s">2.05B solo · 844M as a feature</div></div>
+      <div class="card"><div class="k">BIGGEST RISER</div><div class="v">Suit &amp; Tie</div><div class="s">3× the daily streams of January</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="note">All JT-credited tracks, summed track by track: his Kworb page (1 Jan via the Wayback Machine vs 30 Nov), the 4 Minutes releases listed only on Madonna’s page, and credited tracks Kworb doesn’t list (Timberlake Analytics tracker; 2.2M estimated). Full-year range = 31 more days at today’s pace (7.9M/day) or the 2026 average (8.7M/day).</div>
+    <div style="text-align:right;white-space:nowrap">1 DEC 2026 · TIMBERLAKE ANALYTICS<br>justin-timberlake-stats.vercel.app</div>
+  </div>
+</div>
+
+<script>
+const SCALE = 3.2e9, NOW = 2892902320, LO = 3138369341, HI = 3162211534;
+const pct = v => (v / SCALE * 100).toFixed(3) + '%';
+document.getElementById('bar').innerHTML = `
+  <div class="done" style="width:${pct(NOW)}"></div>
+  <div class="rest" style="left:${pct(NOW)};width:${pct(LO - NOW)}"></div>
+  <div class="range" style="left:${pct(LO)};width:${pct(HI - LO)}"></div>
+  <div class="mark" style="left:${pct(3e9)}"><span>3 BILLION · ~13 DEC</span></div>`;
+document.getElementById('axis').innerHTML = `
+  <span style="left:0">0</span>
+  <span style="left:${pct(NOW)};transform:translateX(-100%)"><b>Today</b> 2.89B</span>
+  <span style="right:0">3.2B</span>`;
+</script>
+</body>
+</html>
