@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CAN'T STOP THE FEELING! UK 6x Platinum (not a site page — used only to render a PNG)</title>
+<!--
+  Kaynak: data/vault.json → cant_stop_the_feeling, üniteler vault.js certUnits ile hesaplandı (2026-12-01).
+  UK 6x Platinum: BPI, 2026-11-27 (commit bb4449e). BPI single Platinum = 600,000 → 3,600,000.
+  USA: vault sayfasındaki "USA (Eligible)" kolonu = 14x Platinum (14,000,000); RIAA'nın verdiği ödül 4x Platinum.
+  Toplam 23,190,000 = vault sayfasındaki CERT. TOTAL ile aynı (2026-12-01).
+  Fotoğraf: resmî klibin (YouTube ru0K8uYEZWw) kapak karesi, VEVO logosunun üstünden kırpıldı.
+  Render:
+    PUPPETEER_EXECUTABLE_PATH=... node scripts/render-chart.js scripts/graphics/cstf-uk-6x.html assets/social/cstf-uk-6x-platinum-2026-11.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#08080a; --fg:#f5f5f5; --dim:rgba(255,255,255,0.5); --faint:rgba(255,255,255,0.28);
+    --gold:#d4a853; --gold-dk:#8a6a2a; --line:rgba(255,255,255,0.09);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; }
+
+  #chart { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+           border-radius:14px; border:1px solid var(--line); }
+
+  .photo { position:absolute; top:0; left:0; width:1080px; height:430px;
+           background:url('../../assets/random%20pics/cstf-video-diner.jpg') 100% 0 / 900px auto no-repeat;
+           -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .photo::after { content:''; position:absolute; inset:0;
+                  background:linear-gradient(to right, var(--bg) 180px, rgba(8,8,10,0.6) 300px, transparent 520px); }
+
+  .inner { position:relative; padding:370px 60px 0; }
+
+  .eyebrow { font-size:0.82rem; letter-spacing:0.32em; color:var(--gold); font-weight:600; }
+  .title { font-family:'Playfair Display',serif; font-weight:900; font-style:italic;
+           font-size:4.7rem; line-height:0.95; margin:12px 0 0; letter-spacing:-0.01em; }
+
+  /* ── headline award ── */
+  .award { display:grid; grid-template-columns:auto 1fr; gap:34px; align-items:center;
+           margin-top:28px; padding:24px 30px; border:1px solid rgba(212,168,83,0.35); border-radius:12px;
+           background:linear-gradient(135deg,rgba(212,168,83,0.12),rgba(212,168,83,0.02)); }
+  .award .lvl { font-family:'Playfair Display',serif; font-weight:900; font-size:5.2rem; line-height:0.9;
+                color:var(--gold); white-space:nowrap; }
+  .award .lvl small { display:block; font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:700;
+                      letter-spacing:0.3em; color:var(--fg); margin-top:12px; }
+  .award .facts { display:flex; flex-direction:column; gap:12px; }
+  .fact { display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+          border-bottom:1px solid var(--line); padding-bottom:10px; }
+  .fact:last-child { border-bottom:0; padding-bottom:0; }
+  .fact .k { color:var(--dim); font-size:0.95rem; }
+  .fact .v { font-weight:700; font-size:1.25rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fact .v.gold { color:var(--gold); }
+
+  /* ── worldwide ── */
+  .ww-head { display:flex; justify-content:space-between; align-items:baseline; margin-top:30px; }
+  .ww-head .t { font-size:0.82rem; letter-spacing:0.28em; color:var(--gold); font-weight:600; }
+  .ww-head .n { font-family:'Playfair Display',serif; font-weight:900; font-size:1.9rem;
+                font-variant-numeric:lining-nums tabular-nums; }
+  .ww-head .n small { font-family:'Space Grotesk',sans-serif; font-size:0.8rem; font-weight:500; color:var(--dim);
+                      letter-spacing:0.14em; margin-left:8px; }
+
+  .feat { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px;
+          padding:11px 0 10px; border-bottom:1px solid var(--line); }
+  .feats { margin-top:12px; border-top:1px solid var(--line); }
+  .feat .flag { font-size:1.25rem; line-height:1; }
+  .feat .mkt { font-weight:600; font-size:1rem; }
+  .feat .lvl { color:var(--gold); font-weight:600; font-size:0.85rem; margin-left:8px; }
+  .feat .sub { color:var(--dim); font-size:0.8rem; margin-left:10px; }
+  .feat .u { text-align:right; font-variant-numeric:tabular-nums; font-size:1.05rem; font-weight:700; }
+  .feat.hl { background:linear-gradient(90deg,rgba(212,168,83,0.16),transparent); }
+  .tag { font-size:0.6rem; letter-spacing:0.18em; font-weight:700; padding:2px 6px; border-radius:3px;
+         margin-left:8px; vertical-align:2px; }
+  .tag.new { color:var(--bg); background:var(--gold); }
+  .tag.elig { color:var(--gold); border:1px solid rgba(212,168,83,0.6); }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; column-gap:44px; }
+  .cell { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px;
+          padding:10px 0 9px; border-bottom:1px solid var(--line); }
+  .cell .flag { font-size:1.2rem; line-height:1; }
+  .cell .mkt { font-weight:600; font-size:0.93rem; }
+  .cell .mkt span { color:var(--gold); font-weight:600; font-size:0.78rem; margin-left:8px; }
+  .cell .u { text-align:right; font-variant-numeric:tabular-nums; font-size:0.93rem; color:var(--dim); }
+
+  .foot { position:absolute; left:60px; right:60px; bottom:26px; display:flex; justify-content:space-between;
+          gap:20px; font-size:0.7rem; color:var(--faint); line-height:1.5; }
+  .foot .note { max-width:640px; }
+</style>
+</head>
+<body>
+
+<div id="chart">
+  <div class="photo"></div>
+
+  <div class="inner">
+    <div class="eyebrow">🇬🇧 BPI · CERTIFIED 27 NOVEMBER 2026</div>
+    <h1 class="title">CAN<span style="margin:0 0.02em 0 0.1em">’</span>T STOP<br>THE FEELING!</h1>
+
+    <div class="award">
+      <div class="lvl">6× Platinum<small>UNITED KINGDOM</small></div>
+      <div class="facts">
+        <div class="fact"><span class="k">UK units certified</span><span class="v gold">3,600,000</span></div>
+        <div class="fact"><span class="k">JT’s highest-certified UK single</span><span class="v">#1</span></div>
+        <div class="fact"><span class="k">Years since release</span><span class="v">10</span></div>
+      </div>
+    </div>
+
+    <div class="ww-head">
+      <div class="t">WORLDWIDE · CERTIFIED + ELIGIBLE</div>
+      <div class="n" id="total"></div>
+    </div>
+
+    <div class="feats">
+      <div class="feat">
+        <div class="flag">🇺🇸</div>
+        <div><span class="mkt">United States</span><span class="lvl">14× Platinum</span><b class="tag elig">ELIGIBLE</b><span class="sub">RIAA certified 4× Platinum</span></div>
+        <div class="u">14,000,000</div>
+      </div>
+      <div class="feat hl">
+        <div class="flag">🇬🇧</div>
+        <div><span class="mkt">United Kingdom</span><span class="lvl">6× Platinum</span><b class="tag new">NEW</b></div>
+        <div class="u">3,600,000</div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="foot">
+    <div class="note">US: eligible = units already reached by Timberlake Analytics’ estimate (US sales + streams); the RIAA has awarded 4× Platinum so far. Other markets: awarded certifications, units = level × the certifying body’s threshold. Total includes South Africa (10,000).</div>
+    <div style="text-align:right;white-space:nowrap">1 DEC 2026 · TIMBERLAKE ANALYTICS<br>justin-timberlake-stats.vercel.app</div>
+  </div>
+</div>
+
+<script>
+// data/vault.json → cant_stop_the_feeling, units from vault.js certUnits (2026-12-01)
+const US = 14000000, UK = 3600000, SOUTH_AFRICA = 10000;
+const REST = [
+  { flag:'🇩🇪', market:'Germany',       level:'Diamond',      units:1000000 },
+  { flag:'🇨🇦', market:'Canada',        level:'Diamond',      units:800000 },
+  { flag:'🇦🇺', market:'Australia',     level:'11× Platinum', units:770000 },
+  { flag:'🇫🇷', market:'France',        level:'Diamond',      units:600000 },
+  { flag:'🇧🇷', market:'Brazil',        level:'3× Diamond',   units:480000 },
+  { flag:'🇩🇰', market:'Denmark',       level:'5× Platinum',  units:450000 },
+  { flag:'🇸🇪', market:'Sweden',        level:'8× Platinum',  units:320000 },
+  { flag:'🇳🇿', market:'New Zealand',   level:'9× Platinum',  units:270000 },
+  { flag:'🇮🇹', market:'Italy',         level:'5× Platinum',  units:250000 },
+  { flag:'🇲🇽', market:'Mexico',        level:'4× Platinum',  units:240000 },
+  { flag:'🇪🇸', market:'Spain',         level:'3× Platinum',  units:120000 },
+  { flag:'🇵🇱', market:'Poland',        level:'Diamond',      units:100000 },
+  { flag:'🇧🇪', market:'Belgium',       level:'4× Platinum',  units:80000 },
+  { flag:'🇨🇭', market:'Switzerland',   level:'2× Platinum',  units:60000 },
+  { flag:'🇦🇹', market:'Austria',       level:'Platinum',     units:30000 },
+  { flag:'🇵🇹', market:'Portugal',      level:'Platinum',     units:10000 },
+];
+
+const fmt = n => n.toLocaleString('en-US');
+const total = US + UK + SOUTH_AFRICA + REST.reduce((s, a) => s + a.units, 0);
+document.getElementById('total').innerHTML = `${fmt(total)}<small>UNITS · 19 MARKETS</small>`;
+
+// column-major: left column = top 8, right column = next 8
+const half = Math.ceil(REST.length / 2);
+const order = [];
+for (let i = 0; i < half; i++) { order.push(REST[i]); if (REST[i + half]) order.push(REST[i + half]); }
+document.getElementById('grid').innerHTML = order.map(a => `
+  <div class="cell">
+    <div class="flag">${a.flag}</div>
+    <div class="mkt">${a.market}<span>${a.level}</span></div>
+    <div class="u">${fmt(a.units)}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>
