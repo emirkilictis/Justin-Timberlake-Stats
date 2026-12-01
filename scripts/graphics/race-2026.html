@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SexyBack vs Mirrors — race for 2026's #1 (not a site page — used only to render a PNG)</title>
+<!--
+  2026 YTD = Kworb JT sayfası 2026-11-30 − Kworb JT sayfası 2026-01-01.
+    1 Ocak kopyası: https://web.archive.org/web/20260101224329id_/https://kworb.net/spotify/artist/31TPClRtHm23RisEBtV3X7_songs.html
+    Eşleştirme Spotify track ID'siyle (SexyBack 0O45fw2L5vsWpdsOdXwNAR, Mirrors 4rHZZAmHpZrA3iH5zx8frV).
+    SexyBack 1,284,000,000→1,600,436,812 = +316,463,718 · Mirrors →1,715,765,780 = +311,143,617 · fark 5,320,101
+  Günlük yol: Firestore daily_snapshots (2026-03-22'den itibaren, 3 günde bir nokta), son nokta Kworb 30 Kasım.
+  Projeksiyon: son 7 gün (Mirrors +152K/gün daha hızlı → 31 Ara ~0.6M) ve son 30 gün (+38K/gün → ~4.1M).
+  Fotoğraflar: resmî kliplerin kapak kareleri (YouTube 3gOHvDP_vCs, uuZE_IRwLNI), logo/siyah bant dışından kırpıldı.
+  Render:
+    PUPPETEER_EXECUTABLE_PATH=... node scripts/render-chart.js scripts/graphics/race-2026.html assets/social/race-2026-sexyback-mirrors.png
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#08080a; --fg:#f5f5f5; --dim:rgba(255,255,255,0.55); --faint:rgba(255,255,255,0.3);
+    --gold:#d4a853; --line:rgba(255,255,255,0.09); --grid:rgba(255,255,255,0.07);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; }
+
+  #chart { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--bg);
+           border-radius:14px; border:1px solid var(--line); }
+
+  /* ── split photo header ── */
+  .split { position:absolute; top:0; left:0; width:1080px; height:400px; display:flex; }
+  .half { position:relative; flex:1; background-size:cover; background-repeat:no-repeat; }
+  .half.sb { background-image:url('../../assets/random%20pics/sexyback-video.jpg'); background-position:40% 30%; }
+  .half.mi { background-image:url('../../assets/random%20pics/mirrors-video.jpg'); background-position:20% 20%; }
+  .half::after { content:''; position:absolute; inset:0;
+                 background:linear-gradient(to bottom, rgba(8,8,10,0) 45%, rgba(8,8,10,0.85) 85%, var(--bg) 100%); }
+  .half .cap { position:absolute; left:34px; bottom:26px; z-index:1; }
+  .half.mi .cap { left:auto; right:34px; text-align:right; }
+  .cap .song { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; font-size:2.6rem; line-height:1; }
+  .cap .era { font-size:0.72rem; letter-spacing:0.24em; color:var(--dim); margin-top:8px; font-weight:600; }
+  .divider { position:absolute; left:539px; top:0; width:2px; height:400px; background:var(--bg); z-index:2; }
+  .vs { position:absolute; left:540px; top:200px; transform:translate(-50%,-50%); z-index:3;
+        width:74px; height:74px; border-radius:50%; background:var(--bg); border:1px solid rgba(212,168,83,0.6);
+        display:flex; align-items:center; justify-content:center;
+        font-family:'Playfair Display',serif; font-style:italic; font-weight:900; font-size:1.6rem; color:var(--gold); }
+
+  .inner { position:relative; padding:420px 60px 0; }
+  .eyebrow { font-size:0.8rem; letter-spacing:0.3em; color:var(--gold); font-weight:600; }
+  .title { font-family:'Playfair Display',serif; font-weight:900; font-style:italic; font-size:3.6rem;
+           line-height:1; margin:10px 0 0; }
+
+  /* ── scoreboard ── */
+  .score { display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; margin-top:26px;
+           border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .side { padding:18px 0 16px; }
+  .side.right { text-align:right; }
+  .side .who { font-size:0.8rem; letter-spacing:0.2em; color:var(--dim); font-weight:600; }
+  .side .who b { color:var(--bg); background:var(--gold); font-size:0.62rem; letter-spacing:0.18em;
+                 padding:2px 6px; border-radius:3px; margin-left:8px; vertical-align:1px; }
+  .side .n { font-family:'Playfair Display',serif; font-weight:900; font-size:2.5rem; line-height:1.1; margin-top:6px;
+             font-variant-numeric:lining-nums tabular-nums; }
+  .side.lead .n { color:var(--gold); }
+  .side .d { font-size:0.85rem; color:var(--dim); margin-top:6px; }
+  .side .d strong { color:var(--fg); font-weight:600; }
+  .gap { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 26px;
+         border-left:1px solid var(--line); border-right:1px solid var(--line); }
+  .gap .l { font-size:0.68rem; letter-spacing:0.22em; color:var(--dim); font-weight:600; }
+  .gap .v { font-weight:700; font-size:1.5rem; margin-top:6px; font-variant-numeric:tabular-nums; }
+
+  /* ── chart ── */
+  .chart-head { display:flex; justify-content:space-between; align-items:baseline; margin-top:24px; }
+  .chart-head .t { font-size:0.95rem; font-weight:600; }
+  .chart-head .s { font-size:0.75rem; color:var(--dim); }
+  svg text { font-family:'Space Grotesk',sans-serif; }
+
+  .foot { position:absolute; left:60px; right:60px; bottom:26px; display:flex; justify-content:space-between;
+          gap:20px; font-size:0.68rem; color:var(--faint); line-height:1.5; }
+  .foot .note { max-width:680px; }
+</style>
+</head>
+<body>
+
+<div id="chart">
+  <div class="split">
+    <div class="half sb"><div class="cap"><div class="song">SexyBack</div><div class="era">FUTURESEX/LOVESOUNDS · 2006</div></div></div>
+    <div class="half mi"><div class="cap"><div class="song">Mirrors</div><div class="era">THE 20/20 EXPERIENCE · 2013</div></div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="vs">vs</div>
+
+  <div class="inner">
+    <div class="eyebrow">SPOTIFY STREAMS IN 2026 · 1 JAN – 30 NOV</div>
+    <h1 class="title">The race for 2026’s #1</h1>
+
+    <div class="score">
+      <div class="side lead">
+        <div class="who">SEXYBACK<b>LEADS</b></div>
+        <div class="n">316,463,718</div>
+        <div class="d">Daily now <strong>802K</strong> · was 1.16M in January</div>
+      </div>
+      <div class="gap"><div class="l">GAP</div><div class="v">5.3M</div></div>
+      <div class="side right">
+        <div class="who">MIRRORS</div>
+        <div class="n">311,143,617</div>
+        <div class="d">Daily now <strong>961K</strong> · was 705K in January</div>
+      </div>
+    </div>
+
+    <div class="chart-head">
+      <div class="t">SexyBack’s lead over Mirrors in 2026</div>
+      <div class="s">millions of streams</div>
+    </div>
+    <svg id="svg" width="960" height="480" viewBox="0 0 960 480"></svg>
+  </div>
+
+  <div class="foot">
+    <div class="note">Kworb (Justin Timberlake artist page): 1 Jan 2026 via the Wayback Machine vs 30 Nov 2026, matched by Spotify track ID. Single tracks; Mirrors (Radio Edit) not combined. Daily path from Timberlake Analytics snapshots, which start 22 Mar. Shaded range = Dec 31 if the last 7 / 30 days’ pace holds.</div>
+    <div style="text-align:right;white-space:nowrap">1 DEC 2026 · TIMBERLAKE ANALYTICS<br>justin-timberlake-stats.vercel.app</div>
+  </div>
+</div>
+
+<script>
+// SexyBack YTD − Mirrors YTD, in millions (Firestore daily_snapshots every 3rd day; last point = Kworb 30 Nov)
+const LEAD = [["2026-03-22",15.661],["2026-03-25",16.358],["2026-03-28",16.759],["2026-03-31",17.376],["2026-04-03",17.789],["2026-04-06",18.457],["2026-04-09",19.017],["2026-04-12",19.481],["2026-04-15",19.955],["2026-04-18",20.076],["2026-04-21",20.434],["2026-04-25",20.5],["2026-04-28",20.474],["2026-05-01",20.251],["2026-05-04",20.234],["2026-05-07",20.152],["2026-05-10",19.771],["2026-05-13",19.5],["2026-05-16",19.295],["2026-05-19",19.392],["2026-05-22",19.313],["2026-05-25",19.368],["2026-05-28",19.412],["2026-05-31",19.12],["2026-06-03",18.827],["2026-06-06",18.654],["2026-06-09",18.735],["2026-06-12",18.539],["2026-06-15",18.434],["2026-06-18",18.336],["2026-06-21",18.348],["2026-06-24",18.411],["2026-06-27",18.238],["2026-06-30",18.162],["2026-07-03",17.961],["2026-07-06",17.467],["2026-07-09",17.377],["2026-07-12",17.09],["2026-07-15",17.265],["2026-07-18",17.055],["2026-07-21",16.841],["2026-07-24",16.647],["2026-07-27",17.043],["2026-07-30",17.297],["2026-08-02",17.191],["2026-08-05",17.109],["2026-08-08",16.965],["2026-08-11",16.898],["2026-08-14",16.825],["2026-08-17",16.895],["2026-08-20",16.866],["2026-08-23",16.109],["2026-08-26",15.662],["2026-08-29",14.996],["2026-09-01",14.626],["2026-09-05",13.772],["2026-09-08",13.394],["2026-09-11",12.898],["2026-09-14",12.769],["2026-09-17",12.668],["2026-09-20",12.593],["2026-09-23",12.721],["2026-09-26",12.206],["2026-09-29",11.663],["2026-10-02",11.126],["2026-10-05",9.981],["2026-10-08",9.398],["2026-10-11",8.623],["2026-10-14",8.37],["2026-10-17",7.942],["2026-10-20",7.805],["2026-10-23",7.531],["2026-10-26",7.057],["2026-10-29",6.622],["2026-11-01",6.739],["2026-11-04",7.112],["2026-11-07",7.053],["2026-11-10",7.23],["2026-11-13",7.156],["2026-11-16",6.977],["2026-11-19",6.718],["2026-11-22",6.53],["2026-11-25",6.374],["2026-11-28",5.794],["2026-11-30",5.32]];
+const PROJ_HI = 4.14, PROJ_LO = 0.60;   // Dec 31 at 30-day / 7-day pace
+
+const W = 960, H = 480, L = 44, R = 104, T = 30, B = 34;
+const t0 = Date.UTC(2026,0,1), t1 = Date.UTC(2026,11,31);
+const x = d => L + (Date.parse(d + 'T00:00:00Z') - t0) / (t1 - t0) * (W - L - R);
+const yMax = 22;
+const y = v => T + (1 - v / yMax) * (H - T - B);
+const ns = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg');
+const el = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+
+// grid + y labels
+for (const v of [0, 5, 10, 15, 20]) {
+  el('line', { x1:L, x2:W-R, y1:y(v), y2:y(v), stroke: v === 0 ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.07)', 'stroke-width':1 });
+  el('text', { x:L-10, y:y(v)+4, 'text-anchor':'end', fill:'rgba(255,255,255,0.45)', 'font-size':12 }, v === 0 ? '0' : v + 'M');
+}
+// zero-line caption
+el('text', { x:x('2026-05-20'), y:y(0)-9, fill:'rgba(255,255,255,0.45)', 'font-size':11.5 }, 'Mirrors takes #1 below this line');
+
+// month ticks
+const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+months.forEach((m, i) => {
+  const d = `2026-${String(i+1).padStart(2,'0')}-15`;
+  el('text', { x:x(d), y:H-10, 'text-anchor':'middle', fill:'rgba(255,255,255,0.45)', 'font-size':12, 'letter-spacing':'0.08em' }, m);
+});
+
+// Jan 1 → Mar 22: no daily data, only the two endpoints
+el('line', { x1:x('2026-01-01'), y1:y(0), x2:x(LEAD[0][0]), y2:y(LEAD[0][1]),
+             stroke:'rgba(212,168,83,0.55)', 'stroke-width':2, 'stroke-dasharray':'3 6', 'stroke-linecap':'round' });
+{
+  const ax = x('2026-01-01'), ay = y(0), bx = x(LEAD[0][0]), by = y(LEAD[0][1]);
+  const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
+  const mx = ax + (bx - ax) * 0.55, my = ay + (by - ay) * 0.55;
+  const nx = -(by - ay), ny = (bx - ax), nl = Math.hypot(nx, ny);   // normal pointing below-right of the line
+  const ox = mx - nx / nl * 20, oy = my - ny / nl * 20;
+  el('text', { x:ox, y:oy, 'text-anchor':'middle', fill:'rgba(255,255,255,0.4)', 'font-size':11.5,
+               transform:`rotate(${ang} ${ox} ${oy})` }, 'no daily data before 22 Mar');
+}
+
+// projection band to Dec 31
+const xe = x('2026-11-30'), ye = y(5.32), xd = x('2026-12-31');
+el('path', { d:`M${xe},${ye} L${xd},${y(PROJ_HI)} L${xd},${y(PROJ_LO)} Z`, fill:'rgba(212,168,83,0.16)' });
+el('line', { x1:xe, y1:ye, x2:xd, y2:y(PROJ_HI), stroke:'rgba(212,168,83,0.6)', 'stroke-width':1.5, 'stroke-dasharray':'4 4' });
+el('line', { x1:xe, y1:ye, x2:xd, y2:y(PROJ_LO), stroke:'rgba(212,168,83,0.6)', 'stroke-width':1.5, 'stroke-dasharray':'4 4' });
+
+// measured line
+el('path', { d:'M' + LEAD.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' L'),
+             fill:'none', stroke:'#d4a853', 'stroke-width':3, 'stroke-linejoin':'round', 'stroke-linecap':'round' });
+
+// markers + direct labels
+const dot = (d, v) => el('circle', { cx:x(d), cy:y(v), r:5.5, fill:'#d4a853', stroke:'#08080a', 'stroke-width':2.5 });
+dot('2026-04-25', 20.5);
+el('text', { x:x('2026-04-25'), y:y(20.5)-14, 'text-anchor':'middle', fill:'#f5f5f5', 'font-size':13.5, 'font-weight':600 }, 'Peak 20.6M');
+el('text', { x:x('2026-04-25'), y:y(20.5)+24, 'text-anchor':'middle', fill:'rgba(255,255,255,0.5)', 'font-size':11.5 }, '24 Apr');
+dot('2026-11-30', 5.32);
+el('text', { x:xe-8, y:ye+26, 'text-anchor':'end', fill:'#f5f5f5', 'font-size':13.5, 'font-weight':600 }, 'Now 5.3M');
+el('text', { x:xe-8, y:ye+43, 'text-anchor':'end', fill:'rgba(255,255,255,0.5)', 'font-size':11.5 }, '30 Nov');
+el('circle', { cx:x('2026-01-01'), cy:y(0), r:4.5, fill:'#08080a', stroke:'rgba(212,168,83,0.8)', 'stroke-width':2 });
+
+// Dec 31 range label
+const ym = (y(PROJ_HI) + y(PROJ_LO)) / 2;
+el('text', { x:xd+10, y:ym-4, fill:'#d4a853', 'font-size':13, 'font-weight':600 }, '31 Dec');
+el('text', { x:xd+10, y:ym+13, fill:'#d4a853', 'font-size':13, 'font-weight':600 }, '0.6–4.1M');
+</script>
+</body>
+</html>
