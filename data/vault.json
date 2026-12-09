@@ -1181,6 +1181,22 @@
     {
       "id": "Justified",
       "title": "Justified",
+      "reported_album_sales": {
+        "Brazil": {
+          "units": 25000,
+          "measure": "Reported sales",
+          "period": "Dec. 2003",
+          "source_label": "O Globo, cited excerpt",
+          "source": "https://en.wikipedia.org/wiki/Justified_(album)#cite_note-182"
+        },
+        "South Korea": {
+          "units": 41195,
+          "measure": "Shipments",
+          "period": "Nov. 2002 chart",
+          "source_label": "MIAK archive citation",
+          "source": "https://en.wikipedia.org/wiki/Justified_(album)#cite_note-riak.or.kr-189"
+        }
+      },
       "pure_sales_us": 4400000,
       "official_certifications": {
         "USA": "3x Platinum",
@@ -1242,6 +1258,22 @@
     {
       "id": "FutureSex/LoveSounds",
       "title": "FutureSex/LoveSounds",
+      "reported_album_sales": {
+        "Finland": {
+          "units": 18005,
+          "measure": "Reported sales",
+          "period": "Archive total, Gold awarded in 2007",
+          "source_label": "IFPI Finland",
+          "source": "https://ifpi.fi/tilastot/tietoa-kulta-ja-platinalevyista/kulta-ja-platinalevyt/?q=Justin+Timberlake&ulkomaiset=1"
+        },
+        "South Korea": {
+          "units": 13861,
+          "measure": "Shipments",
+          "period": "Jun. 2007 chart",
+          "source_label": "MIAK chart, reproduced by ChartMasters",
+          "source": "https://chartmasters.org/album/justin-timberlake/futuresex-lovesounds/"
+        }
+      },
       "pure_sales_us": 4800000,
       "official_certifications": {
         "USA": "7x Platinum",
@@ -1256,7 +1288,12 @@
         },
         "Australia": "6x Platinum",
         "Canada": "7x Platinum",
-        "New Zealand": "6x Platinum",
+        "New Zealand": {
+          "level": "7x Platinum",
+          "metric": "sales_equivalent",
+          "certified_at": "2026-11-12",
+          "award_source": "https://www.radioscope.co.nz/2024/04/06/album-cert-search/"
+        },
         "World": "None",
         "France": {
           "level": "Platinum",
@@ -1265,6 +1302,15 @@
           "threshold_basis": "SNEP — the certification is Platinum and states 200,000 units itself. The vault previously had Gold."
         },
         "Other": "120000 units",
+        "Netherlands": {
+          "level": "Gold",
+          "units": 35000,
+          "metric": "physical_units",
+          "certified_at": "2006",
+          "threshold_basis": "NVPI lowered album Gold to 35,000 in 2006. The separate unattributed 120,000-unit entry has no market breakdown, so overlap cannot be assessed.",
+          "award_source": "https://bestsellingalbums.org/album/23326",
+          "threshold_source": "https://3voor12.vpro.nl/artikelen/gouden-plaat-nu-nog-minder-waard"
+        },
         "Argentina": "20000 units",
         "Finland": "15000 units",
         "Hungary": "5000 units",

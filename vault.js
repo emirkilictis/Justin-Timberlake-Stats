@@ -84,6 +84,7 @@ const ALBUM_COVERS = {
 
 // Data States
 let vaultData = { songs: [], albums: [] };
+let nsyncAwards = null;
 let jtData = null; // For base data.json including youtubeVideoIds and Orphan
 let liveStreams = { TotalSpotify: 0, tracks: {}, albums: {}, songs: {}, titles: {}, ids: [] };
 // Vault albümü başına sertifika video toplamı (bkz. albumCertVideoIds)
@@ -108,6 +109,17 @@ async function fetchVaultData() {
         if (jtRes.ok) jtData = await jtRes.json();
     } catch (e) {
         console.error("Failed to fetch vault or base data:", e);
+    }
+}
+
+async function fetchNSYNCAwards() {
+    try {
+        const response = await fetch('data/nsync-certifications.json', { cache: 'no-cache' });
+        if (!response.ok) return;
+        const { albums, singles } = await response.json();
+        nsyncAwards = [...albums, ...singles].flatMap(release => release.awards);
+    } catch (error) {
+        console.error('Failed to load *NSYNC certifications:', error);
     }
 }
 
@@ -1089,6 +1101,103 @@ function usRawCell(item) {
     </td>`;
 }
 
+function reportedAlbumSalesRows(albums) {
+    return albums.flatMap(album => Object.entries(album.reported_album_sales || {}).map(([market, record]) => {
+        const certified = certUnits(album.official_certifications?.[market], market, 'album', album.id);
+        // Sales and award thresholds can describe the same copies. Count only the excess.
+        return { album: album.title, market, ...record, additionalUnits: Math.max(0, record.units - certified) };
+    }));
+}
+
+function renderReportedAlbumSales(rows) {
+    const tableBody = document.getElementById('reported-album-sales-tbody');
+    if (!tableBody) return;
+    tableBody.replaceChildren();
+    for (const record of rows) {
+        const row = tableBody.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = record.album;
+        row.append(heading);
+        for (const value of [record.market, record.units.toLocaleString(), record.measure, record.period, record.additionalUnits.toLocaleString()]) {
+            row.insertCell().textContent = value;
+        }
+        const source = document.createElement('a');
+        source.className = 'text-accent underline';
+        source.href = record.source;
+        source.textContent = record.source_label;
+        row.insertCell().append(source);
+    }
+}
+
+function comparisonMarketTotals(items, itemType, totals = new Map()) {
+    const labels = { USA: 'United States', UK: 'United Kingdom', Other: 'Unattributed', Others: 'Unattributed', World: 'Unattributed' };
+    for (const item of items) {
+        for (const [country, award] of Object.entries(item.official_certifications || {})) {
+            const units = certUnits(award, country, itemType, item.id);
+            if (units <= 0) continue;
+            const market = labels[country] || country;
+            totals.set(market, (totals.get(market) || 0) + units);
+        }
+    }
+    return totals;
+}
+
+function renderArtistComparison() {
+    const comparison = document.getElementById('artist-comparison');
+    if (!comparison) return;
+    const jtItems = [...computedData.albums, ...computedData.songs];
+    const jtUS = jtItems.reduce((total, item) => total + item.usLive, 0);
+    const jtUSAwards = jtItems.reduce((total, item) => total + item.usCert, 0);
+    const jtRingtones = jtItems.reduce((total, item) => total + (item.cMap.Ringtone || 0), 0);
+    const jtWorld = certifiedAwardsOnly(computedData.albums, 'album') +
+        certifiedAwardsOnly(computedData.songs, 'song') - jtRingtones;
+
+    const jtMarkets = comparisonMarketTotals(computedData.songs, 'song',
+        comparisonMarketTotals(computedData.albums, 'album'));
+    const nsyncMarkets = new Map();
+    for (const [market, , , units] of nsyncAwards || []) {
+        nsyncMarkets.set(market, (nsyncMarkets.get(market) || 0) + units);
+    }
+    const jtUnattributed = jtMarkets.get('Unattributed') || 0;
+    const jtOutsideUS = jtWorld - jtUSAwards - jtUnattributed;
+    const nsyncUS = nsyncAwards ? (nsyncMarkets.get('United States') || 0) : null;
+    const nsyncWorld = nsyncAwards?.reduce((total, [, , , units]) => total + units, 0);
+    comparison.querySelector('#comparison-jt-eligible').textContent =
+        Object.keys(liveStreams.tracks).length ? jtUS.toLocaleString() : 'Live feed unavailable';
+    comparison.querySelector('#comparison-jt-us-awarded').textContent = jtUSAwards.toLocaleString();
+    comparison.querySelector('#comparison-jt-outside-us').textContent = jtOutsideUS.toLocaleString();
+    comparison.querySelector('#comparison-jt-world-awarded').textContent = jtWorld.toLocaleString();
+    comparison.querySelector('#comparison-nsync-us-eligible-row').textContent = nsyncUS?.toLocaleString() ?? 'Unavailable';
+    comparison.querySelector('#comparison-nsync-us-awarded').textContent = nsyncUS?.toLocaleString() ?? 'Unavailable';
+    comparison.querySelector('#comparison-nsync-outside-us').textContent =
+        nsyncAwards ? (nsyncWorld - nsyncUS).toLocaleString() : 'Unavailable';
+    comparison.querySelector('#comparison-nsync-world-awarded').textContent = nsyncWorld?.toLocaleString() ?? 'Unavailable';
+
+    const tableBody = comparison.querySelector('#comparison-markets-tbody');
+    tableBody.replaceChildren();
+    const markets = new Set([...jtMarkets.keys(), ...nsyncMarkets.keys()]);
+    markets.delete('United States');
+    markets.delete('Unattributed');
+    const sortedMarkets = [...markets].sort((a, b) => a.localeCompare(b, 'en'));
+    for (const market of ['United States', ...sortedMarkets]) {
+        const row = tableBody.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = market;
+        row.append(heading);
+        const jtCell = row.insertCell();
+        jtCell.className = 'text-right';
+        jtCell.textContent = jtMarkets.get(market)?.toLocaleString() ?? '—';
+        const nsyncCell = row.insertCell();
+        nsyncCell.className = 'text-right';
+        nsyncCell.textContent = nsyncAwards ? (nsyncMarkets.get(market)?.toLocaleString() ?? '—') : 'Unavailable';
+    }
+    comparison.querySelector('#comparison-unattributed').textContent = jtUnattributed
+        ? `JT’s worldwide figure includes ${jtUnattributed.toLocaleString()} units without a country breakdown. The country table and the outside-US comparison cover named markets.`
+        : '';
+}
+
 function renderTables() {
     let grandTotal = 0;
     
@@ -1202,6 +1311,9 @@ function renderTables() {
     songsTbody.innerHTML += buildFooterRow(computedData.songs, 'Singles Total');
 
     renderNonSingles();
+    const reportedAlbumSales = reportedAlbumSalesRows(computedData.albums);
+    const reportedAlbumUnits = reportedAlbumSales.reduce((sum, record) => sum + record.additionalUnits, 0);
+    renderReportedAlbumSales(reportedAlbumSales);
 
     // Alt bilgi şeridi: ABD dışı sertifikalı ünite
     const exUsEl = document.getElementById('ex-us-total');
@@ -1258,6 +1370,16 @@ function renderTables() {
             return row;
         }).join('');
         
+        if (reportedAlbumUnits > 0) {
+            summaryTbody.innerHTML += `<tr>
+                <td class="font-bold">Reported album sales &amp; shipments above awards</td>
+                <td class="text-center">${reportedAlbumUnits.toLocaleString()}</td>
+                <td class="text-center">—</td>
+                <td class="text-right font-bold">${reportedAlbumUnits.toLocaleString()}</td>
+            </tr>`;
+            grandAlbums += reportedAlbumUnits;
+        }
+
         // Grand total row
         summaryTbody.innerHTML += `<tr style="background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.1);">
             <td style="font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent-color);padding:16px;">Grand Total</td>
@@ -1270,7 +1392,10 @@ function renderTables() {
     const odometer = document.getElementById('grand-total-odometer');
     let currentVal = parseInt(odometer.innerText.replace(/,/g, '')) || 0;
     animateValue(odometer, currentVal, grandTotal, 1000);
+    const trackedTotal = document.getElementById('tracked-unit-total');
+    if (trackedTotal) trackedTotal.textContent = (grandTotal + reportedAlbumUnits).toLocaleString();
 
+    renderArtistComparison();
     renderEraSummary();
 }
 
@@ -1355,7 +1480,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const odometer = document.getElementById('grand-total-odometer');
     odometer.innerHTML = '<span class="text-2xl animate-pulse">Loading Live Data...</span>';
     
-    await Promise.all([fetchVaultData(), fetchLiveStreams()]);
+    await Promise.all([fetchVaultData(), fetchLiveStreams(), fetchNSYNCAwards()]);
     
     if (YOUTUBE_API_KEY && jtData) {
         // Fetch album-level YouTube views — SADECE sertifikaya sayılan videolar.
