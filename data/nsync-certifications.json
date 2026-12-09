@@ -1,0 +1,211 @@
+{
+  "asOf": "2026-12-09",
+  "sources": {
+    "riaa": "https://www.riaa.com/gold-platinum/?tab_active=default-award&ar=N+SYNC",
+    "brazil2001": "https://pro-musicabr.org.br/home/certificados/?busca_artista=NSYNC&busca_trilha=&busca_tipo_produto=&busca_tipo_certificado=0&busca_pela_gravadora=0&busca_ano=2001",
+    "discography": "https://en.wikipedia.org/wiki/NSYNC_discography",
+    "debut": "https://en.wikipedia.org/wiki/NSYNC_(album)#Certifications_and_sales",
+    "noStrings": "https://en.wikipedia.org/wiki/No_Strings_Attached_(NSYNC_album)#Certifications",
+    "malaysiaPlatinum": "https://en.wikipedia.org/wiki/No_Strings_Attached_(NSYNC_album)#cite_note-114",
+    "ifpiDenmarkAlbum": "https://ifpi.dk/node/11727",
+    "celebrity": "https://en.wikipedia.org/wiki/Celebrity_(album)#Certifications",
+    "celebrityArchive": "https://bestsellingalbums.org/album/34122",
+    "canada": "https://musiccanada.com/gold-platinum/?_gp_search=NSYNC+No+Strings+Attached",
+    "canadaDebut": "https://musiccanada.com/gold-platinum/?_gp_search=%27N+Sync+%27N+Sync",
+    "bye": "https://en.wikipedia.org/wiki/Bye_Bye_Bye#Certifications",
+    "fimiBye": "https://www.fimi.it/kdocs/2168583/gfk_certificazioni_single_digital_wk_47-2024.pdf",
+    "promusicaeBye": "https://elportaldemusica.es/awards/index?AwardsSear=&page=226&per-page=10",
+    "gonna": "https://en.wikipedia.org/wiki/It's_Gonna_Be_Me#Certifications",
+    "promise": "https://en.wikipedia.org/wiki/This_I_Promise_You#Certifications",
+    "back": "https://en.wikipedia.org/wiki/I_Want_You_Back_(NSYNC_song)#Certifications",
+    "tearin": "https://en.wikipedia.org/wiki/Tearin'_Up_My_Heart#Certifications",
+    "merry": "https://en.wikipedia.org/wiki/Merry_Christmas,_Happy_Holidays#Certifications",
+    "girlfriend": "https://en.wikipedia.org/wiki/Girlfriend_(NSYNC_song)#Certifications"
+  },
+  "albums": [
+    {
+      "title": "No Strings Attached",
+      "source": "noStrings",
+      "awards": [
+        ["United States", "RIAA", "12× Platinum", 12000000, "riaa"],
+        ["Canada", "Music Canada", "Diamond", 1000000, "canada"],
+        ["Germany", "BVMI", "Gold", 150000],
+        ["United Kingdom", "BPI", "Gold", 100000],
+        ["Japan", "RIAJ", "Gold", 100000],
+        ["Mexico", "AMPROFON", "Gold", 75000],
+        ["Australia", "ARIA", "Platinum", 70000],
+        ["Argentina", "CAPIF", "Platinum", 60000],
+        ["Spain", "Promusicae", "Gold", 50000],
+        ["Brazil", "Pro-Música Brasil", "Gold", 50000, "brazil2001"],
+        ["Netherlands", "NVPI", "Gold", 40000],
+        ["Malaysia", "RIM", "Platinum", 25000, "malaysiaPlatinum"],
+        ["Denmark", "IFPI Danmark", "Platinum", 20000, "ifpiDenmarkAlbum"],
+        ["New Zealand", "Recorded Music NZ", "Platinum", 15000]
+      ]
+    },
+    {
+      "title": "*NSYNC",
+      "source": "debut",
+      "awards": [
+        ["United States", "RIAA", "Diamond", 10000000, "riaa"],
+        ["Canada", "Music Canada", "4× Platinum", 400000, "canadaDebut"],
+        ["Germany", "BVMI", "Gold", 250000],
+        ["United Kingdom", "BPI", "Silver", 60000],
+        ["Poland", "ZPAV", "Gold", 50000],
+        ["Austria", "IFPI Austria", "Gold", 25000],
+        ["Switzerland", "IFPI Switzerland", "Gold", 25000]
+      ]
+    },
+    {
+      "title": "Celebrity",
+      "source": "celebrityArchive",
+      "awards": [
+        ["United States", "RIAA", "5× Platinum", 5000000, "riaa"],
+        ["Canada", "Music Canada", "5× Platinum", 500000, "canada"],
+        ["United Kingdom", "BPI", "Gold", 100000, "celebrity"],
+        ["Japan", "RIAJ", "Gold", 100000],
+        ["South Africa", "RiSA", "2× Platinum", 100000],
+        ["Brazil", "Pro-Música Brasil", "Gold", 50000, "brazil2001"],
+        ["Australia", "ARIA", "Gold", 35000, "celebrity"]
+      ]
+    },
+    {
+      "title": "Home for Christmas",
+      "source": "discography",
+      "awards": [
+        ["United States", "RIAA", "2× Platinum", 2000000, "riaa"],
+        ["Canada", "Music Canada", "2× Platinum", 200000, "canada"]
+      ]
+    },
+    {
+      "title": "Greatest Hits",
+      "source": "discography",
+      "awards": [["United Kingdom", "BPI", "Gold", 100000]]
+    },
+    {
+      "title": "The Essential *NSYNC",
+      "source": "discography",
+      "awards": [["United Kingdom", "BPI", "Silver", 60000]]
+    }
+  ],
+  "singles": [
+    {
+      "title": "Bye Bye Bye",
+      "source": "bye",
+      "awards": [
+        ["United States", "RIAA", "5× Platinum", 5000000, "riaa"],
+        ["United Kingdom", "BPI", "2× Platinum", 1200000],
+        ["Australia", "ARIA", "7× Platinum", 490000],
+        ["Germany", "BVMI", "Gold", 250000],
+        ["Canada", "Music Canada", "3× Platinum", 240000, "canada"],
+        ["New Zealand", "Recorded Music NZ", "3× Platinum", 90000],
+        ["Italy", "FIMI", "Gold", 50000, "fimiBye"],
+        ["Netherlands", "NVPI", "Gold", 40000],
+        ["Spain", "Promusicae", "Gold", 30000, "promusicaeBye"],
+        ["Sweden", "IFPI Sweden", "Platinum", 30000],
+        ["Portugal", "AFP", "Gold", 5000]
+      ]
+    },
+    {
+      "title": "It's Gonna Be Me",
+      "source": "gonna",
+      "awards": [
+        ["United States", "RIAA", "3× Platinum", 3000000, "riaa"],
+        ["United Kingdom", "BPI", "Gold", 400000],
+        ["Canada", "Music Canada", "Platinum", 80000, "canada"],
+        ["Australia", "ARIA", "Platinum", 70000],
+        ["Denmark", "IFPI Danmark", "Gold", 45000],
+        ["New Zealand", "Recorded Music NZ", "Platinum", 30000],
+        ["Sweden", "IFPI Sweden", "Gold", 15000]
+      ]
+    },
+    {
+      "title": "This I Promise You",
+      "source": "promise",
+      "awards": [
+        ["United States", "RIAA", "Platinum", 1000000, "riaa"],
+        ["United Kingdom", "BPI", "Silver", 200000],
+        ["Canada", "Music Canada", "Platinum", 80000, "canada"],
+        ["New Zealand", "Recorded Music NZ", "Gold", 15000]
+      ]
+    },
+    {
+      "title": "Better Place (with Justin Timberlake)",
+      "source": "discography",
+      "awards": [
+        ["United States", "RIAA", "Platinum", 1000000, "riaa"],
+        ["Canada", "Music Canada", "Platinum", 80000, "canada"]
+      ]
+    },
+    {
+      "title": "I Want You Back",
+      "source": "back",
+      "awards": [
+        ["United States", "RIAA", "Gold", 500000, "riaa"],
+        ["Germany", "BVMI", "Gold", 250000],
+        ["United Kingdom", "BPI", "Silver", 200000],
+        ["Canada", "Music Canada", "Gold", 40000, "canada"],
+        ["Australia", "ARIA", "Gold", 35000],
+        ["New Zealand", "Recorded Music NZ", "Gold", 15000]
+      ]
+    },
+    {
+      "title": "Music of My Heart (with Gloria Estefan)",
+      "source": "discography",
+      "awards": [["United States", "RIAA", "Gold", 500000, "riaa"]]
+    },
+    {
+      "title": "Tearin' Up My Heart",
+      "source": "tearin",
+      "awards": [
+        ["United Kingdom", "BPI", "Gold", 400000],
+        ["Canada", "Music Canada", "Platinum", 80000, "canada"],
+        ["New Zealand", "Recorded Music NZ", "Gold", 15000]
+      ]
+    },
+    {
+      "title": "Girlfriend (feat. Nelly)",
+      "source": "girlfriend",
+      "awards": [
+        ["United Kingdom", "BPI", "Gold", 400000],
+        ["Australia", "ARIA", "Gold", 35000],
+        ["New Zealand", "Recorded Music NZ", "Gold", 5000]
+      ]
+    },
+    {
+      "title": "Merry Christmas, Happy Holidays",
+      "source": "merry",
+      "awards": [
+        ["United Kingdom", "BPI", "Silver", 200000],
+        ["Canada", "Music Canada", "Platinum", 80000, "canada"]
+      ]
+    },
+    {
+      "title": "Pop",
+      "source": "discography",
+      "awards": [["Australia", "ARIA", "Gold", 35000]]
+    }
+  ],
+  "videos": [
+    {
+      "title": "*N the Mix",
+      "source": "riaa",
+      "awards": [["United States", "RIAA", "6× Platinum", 600000]]
+    },
+    {
+      "title": "Live from Madison Square Garden",
+      "source": "riaa",
+      "awards": [["United States", "RIAA", "4× Platinum", 400000]]
+    },
+    {
+      "title": "Making the Tour",
+      "source": "riaa",
+      "awards": [["United States", "RIAA", "Platinum", 100000]]
+    },
+    {
+      "title": "PopOdyssey Live",
+      "source": "riaa",
+      "awards": [["United States", "RIAA", "Platinum", 100000]]
+    }
+  ]
+}

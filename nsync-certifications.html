@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>*NSYNC Worldwide Certified Units | Timberlake Analytics</title>
+    <meta name="description" content="Documented *NSYNC album and single certification units by release and country, with sources and historical award thresholds.">
+    <link rel="canonical" href="https://justin-timberlake-stats.vercel.app/nsync-certifications.html">
+    <link rel="icon" href="assets/jt-hero.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="nsync-certifications.js" defer></script>
+    <style>
+        :root { color-scheme: dark; --accent: #e1b967; --border: #343039; }
+        body { margin: 0; background: #0a0a0f; color: #faf8f3; font: 1rem/1.55 'Space Grotesk', sans-serif; }
+        main { max-width: 880px; margin: auto; padding: 2.5rem 5% 4rem; }
+        a { color: var(--accent); text-underline-offset: .2em; }
+        h1, h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; }
+        h1 { font-size: clamp(2.25rem, 7vw, 4.6rem); margin: 2rem 0 .8rem; }
+        h2 { font-size: 1.65rem; margin: 0 0 1rem; }
+        p { max-width: 73ch; color: #c6c0c5; }
+        section { margin-top: 2.25rem; }
+        .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin: 1.5rem 0; }
+        .totals div { border: 1px solid var(--border); border-radius: .8rem; padding: .85rem 1rem; background: #16141a; }
+        dt { color: #d4cdd2; }
+        dd { margin: 0; color: var(--accent); font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        details { border: 1px solid var(--border); border-radius: .65rem; margin: .45rem 0; background: #16141a; }
+        summary { cursor: pointer; padding: .75rem; font-weight: 700; }
+        summary span { float: right; margin-left: .5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+        caption { text-align: left; padding: .5rem; }
+        th, td { border-top: 1px solid var(--border); padding: .55rem; }
+        tbody th { font-weight: 500; }
+        td:last-child, thead th:last-child, #markets td, #markets thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+        #markets, .sales-table { overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="vault.html">← Record Sales Vault</a>
+        <header>
+            <h1>*NSYNC Worldwide Certified Units</h1>
+            <p>Documented certification awards for albums, singles and home videos credited to *NSYNC.</p>
+        </header>
+
+        <p id="certification-status" role="status">Loading certifications…</p>
+        <noscript><style>#certification-status { display: none; }</style><p>Enable JavaScript to calculate totals and show the certification tables.</p></noscript>
+
+        <div id="certification-data" hidden>
+            <dl class="totals">
+                <div><dt>Albums + singles</dt><dd id="certified-total"></dd></div>
+                <div><dt>Album units</dt><dd id="album-total"></dd></div>
+                <div><dt>Single units</dt><dd id="single-total"></dd></div>
+            </dl>
+            <p>Research snapshot as of <time id="snapshot-date"></time>. Select a release to see its awards and sources.</p>
+            <section id="albums" aria-labelledby="albums-title"><h2 id="albums-title">Albums</h2></section>
+            <section id="singles" aria-labelledby="singles-title"><h2 id="singles-title">Singles</h2></section>
+            <section id="markets" aria-label="Market breakdown"><h2>Market breakdown</h2></section>
+            <section id="videos" aria-labelledby="videos-title">
+                <h2 id="videos-title">Home video awards</h2>
+                <p><strong id="video-total"></strong> certified home video units.</p>
+            </section>
+        </div>
+
+        <section id="reported-album-sales" aria-labelledby="reported-album-sales-title">
+            <h2 id="reported-album-sales-title">Reported Album Sales &amp; Shipments</h2>
+            <p>Historical figures for the markets and periods shown. These records can overlap with certification units.</p>
+            <div class="sales-table">
+                <table aria-labelledby="reported-album-sales-title">
+                    <thead><tr><th scope="col">Album</th><th scope="col">Market</th><th scope="col">Units</th><th scope="col">Measure</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">No Strings Attached</th><td>Singapore</td><td>45,000</td><td>Reported sales</td><td>Jan. 2001</td><td><a href="https://eresources.nlb.gov.sg/newspapers/digitised/article/straitstimes20010109-1.2.98.2.2">The Straits Times</a></td></tr>
+                        <tr><th scope="row">No Strings Attached</th><td>Malaysia</td><td>100,000</td><td>Reported sales</td><td>Sep. 2001</td><td><a href="https://en.wikipedia.org/wiki/No_Strings_Attached_(NSYNC_album)#cite_note-115">New Straits Times, cited excerpt</a></td></tr>
+                        <tr><th scope="row">No Strings Attached</th><td>South Korea</td><td>78,533</td><td>Shipments</td><td>2000 year-end chart</td><td><a href="https://www.bestsellingalbums.org/album/34125">MIAK chart, reproduced by BestSellingAlbums</a></td></tr>
+                        <tr><th scope="row">No Strings Attached</th><td>South Korea</td><td>42,014</td><td>Shipments</td><td>2001 year-end chart</td><td><a href="https://www.bestsellingalbums.org/album/34125">MIAK chart, reproduced by BestSellingAlbums</a></td></tr>
+                        <tr><th scope="row">No Strings Attached</th><td>United Kingdom</td><td>206,000</td><td>Chart sales</td><td>As of 2020</td><td><a href="https://www.officialcharts.com/galleries/albums-turning-20-years-old-in-2020/">Official Charts</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="method-title">
+            <h2 id="method-title">Methodology and coverage</h2>
+            <p>Each row counts the threshold of the highest documented award for that release and market. Thresholds follow the applicable format and historical rules. For example, Music Canada uses 100,000 units per Platinum tier for albums released before May 2008. <a href="https://musiccanada.com/certification/">Music Canada definitions</a></p>
+            <p>The combined figure sums album and single awards. The same consumption can contribute to both formats under some certification rules. The dataset counts national album and single units and excludes reported sales, estimated eligibility, video and ringtone awards, and awards measured only in raw streams. IFPI Greece awarded “Bye Bye Bye” streaming Gold at a threshold of 1,000,000 raw streams. <a href="https://en.wikipedia.org/wiki/Bye_Bye_Bye#Certifications">Greek award reference</a></p>
+            <p>This is a documented minimum based on the awards listed here. Where a primary registry was unavailable, the award links to a secondary reference. A 2001 trade ad reported awards for <em>No Strings Attached</em> in 25 international markets without listing the markets. A Venezuelan Platinum listing for <em>Celebrity</em> also remains unconfirmed because the archive gives no award date or issuing source. <a href="https://worldradiohistory.com/UK/Music-and-Media/00s/2001/MM-2001-07-21.pdf#page=2">2001 trade ad</a> · <a href="https://bestsellingalbums.org/album/34122">Celebrity archive</a></p>
+            <p>For <em>No Strings Attached</em> in Malaysia, January 2001 press coverage is the source for the Platinum award. The applicable RIM threshold for international albums was 25,000 units. The separate figure of 100,000 came from reported sales. <a href="https://en.wikipedia.org/wiki/No_Strings_Attached_(NSYNC_album)#Certifications">Press references</a> · <a href="https://en.wikipedia.org/wiki/Recording_Industry_Association_of_Malaysia#Certification_levels">Historical RIM thresholds</a></p>
+            <p>Pro-Música Brasil lists two Gold CD awards under NSYNC for 2001, one for <em>Celebrity</em> and one for <em>No Strings Attached</em>. Each counts 50,000 units under the 2001–05 international album threshold. <a href="https://pro-musicabr.org.br/home/certificados/?busca_artista=NSYNC&amp;busca_trilha=&amp;busca_tipo_produto=&amp;busca_tipo_certificado=0&amp;busca_pela_gravadora=0&amp;busca_ano=2001">Official award records</a> · <a href="https://en.wikipedia.org/wiki/Pro-M%C3%BAsica_Brasil#International_artists">Historical Brazilian thresholds</a></p>
+            <p>“Better Place” is co-credited to Justin Timberlake and appears in both catalogs. Its awards overlap if the artist totals are combined.</p>
+        </section>
+    </main>
+</body>
+</html>

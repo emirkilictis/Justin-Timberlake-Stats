@@ -1256,7 +1256,12 @@
         },
         "Australia": "6x Platinum",
         "Canada": "7x Platinum",
-        "New Zealand": "6x Platinum",
+        "New Zealand": {
+          "level": "7x Platinum",
+          "metric": "sales_equivalent",
+          "certified_at": "2026-11-12",
+          "award_source": "https://www.radioscope.co.nz/2024/04/06/album-cert-search/"
+        },
         "World": "None",
         "France": {
           "level": "Platinum",
@@ -1265,6 +1270,15 @@
           "threshold_basis": "SNEP — the certification is Platinum and states 200,000 units itself. The vault previously had Gold."
         },
         "Other": "120000 units",
+        "Netherlands": {
+          "level": "Gold",
+          "units": 35000,
+          "metric": "physical_units",
+          "certified_at": "2006",
+          "threshold_basis": "NVPI lowered album Gold to 35,000 in 2006. The separate unattributed 120,000-unit entry has no market breakdown, so overlap cannot be assessed.",
+          "award_source": "https://bestsellingalbums.org/album/23326",
+          "threshold_source": "https://3voor12.vpro.nl/artikelen/gouden-plaat-nu-nog-minder-waard"
+        },
         "Argentina": "20000 units",
         "Finland": "15000 units",
         "Hungary": "5000 units",
