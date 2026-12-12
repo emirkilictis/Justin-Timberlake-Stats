@@ -436,17 +436,18 @@ function parseCertString(certStr, country, itemType = 'song', itemId = '') {
 // değiştirmez (USA kolonu zaten max(live, cert)); yaptıkları şey o şarkıları
 // donmuş olmaktan çıkarıp bundan sonraki stream'lere kredi vermek.
 //
-// Kanıtsız blok yok sayılır: gerekçesi yazılmamış bir sayı sessizce toplamı
-// oynatmasın. Sertifikalardaki `threshold_basis` kuralının aynısı.
+// Açıkça belirtilen model_assumption yalnızca single tahmininde kullanılır.
+// Ölçüm ve sertifika tabanı için kaynak ve gerekçe gerekir.
 const US_SHARE_BASES = new Set(['luminate_week', 'riaa_floor']);
 
-function resolveMeasuredUSShare(item) {
+function resolveUSShare(item, includeAssumptions = false) {
     const ov = item && item.us_share;
     if (!ov) return null;
     if (typeof ov.value !== 'number' || !(ov.value > 0) || ov.value > 1) {
         console.warn('[us_share] geçersiz value, yok sayıldı:', item.id, ov.value);
         return null;
     }
+    if (ov.basis === 'model_assumption') return includeAssumptions ? ov.value : null;
     if (!US_SHARE_BASES.has(ov.basis) || !ov.evidence || !ov.source) {
         console.warn('[us_share] kanıt eksik (basis/evidence/source), yok sayıldı:', item.id);
         return null;
@@ -521,9 +522,8 @@ function calculateUSALive(item, type = 'song') {
         effectiveUSShare = 0.27;
     }
 
-    // Ölçülmüş pay dönem sabitini geçersiz kılar.
-    const measured = resolveMeasuredUSShare(item);
-    if (measured !== null) effectiveUSShare = measured;
+    const shareOverride = resolveUSShare(item, type === 'song');
+    if (shareOverride !== null) effectiveUSShare = shareOverride;
 
     if (type === 'song') {
         const globalSpot = getTrackSpotify(item.title);
@@ -566,7 +566,7 @@ function calculateUSALive(item, type = 'song') {
         let measuredDelta = 0;
         vaultData.songs.forEach(s => {
             if (s.album_id !== item.id) return;
-            const measured = resolveMeasuredUSShare(s);
+            const measured = resolveUSShare(s);
             if (measured === null) return;
             const songIds = filterCertVideoIds((s.streams && s.streams.youtubeVideoIds) || s.youtubeVideoIds);
             const videoInAlbum = songIds.length > 0 && songIds.every(id => albumYtIds.has(id));
@@ -1021,11 +1021,15 @@ window.sortVault = function(type, col, forceAsc) {
         state.asc = false;
     }
     
-    let arr = computedData[type];
-    arr.sort((a,b) => {
+    sortVaultRows(computedData[type], state);
+    renderTables();
+};
+
+function sortVaultRows(rows, { col, asc }) {
+    return rows.sort((a,b) => {
         let valA, valB;
-        if (col === 'title') { valA = a.title; valB = b.title; return state.asc ? valA.localeCompare(valB) : valB.localeCompare(valA); }
-        if (col === 'album') { valA = a.album_id || ''; valB = b.album_id || ''; return state.asc ? valA.localeCompare(valB) : valB.localeCompare(valA); }
+        if (col === 'title') { valA = a.title; valB = b.title; return asc ? valA.localeCompare(valB) : valB.localeCompare(valA); }
+        if (col === 'album') { valA = a.album_id || ''; valB = b.album_id || ''; return asc ? valA.localeCompare(valB) : valB.localeCompare(valA); }
         if (col === 'global') { valA = a.global; valB = b.global; }
         else if (col === 'certTotal') { valA = a.certTotal; valB = b.certTotal; }
         else if (col === 'streams') { valA = a.streams || 0; valB = b.streams || 0; }
@@ -1033,11 +1037,54 @@ window.sortVault = function(type, col, forceAsc) {
         else if (col === 'usRaw') { valA = a.usRaw || 0; valB = b.usRaw || 0; }
         else if (col === 'usCert') { valA = a.usCert || 0; valB = b.usCert || 0; }
         else { valA = a.cMap[col] || 0; valB = b.cMap[col] || 0; }
-        return state.asc ? valA - valB : valB - valA;
+        return asc ? valA - valB : valB - valA;
     });
+}
 
-    renderTables();
-};
+function songTableRows(songs) {
+    const single = songs.find(song => song.id === 'my_love');
+    const medley = songs.find(song => song.id === 'medley_let_me_talk_to_you_my_love');
+    if (!single || !medley) return [...songs];
+
+    const versions = [single, medley];
+    const official_certifications = { ...single.official_certifications };
+    for (const [market, award] of Object.entries(medley.official_certifications || {})) {
+        if (!award || award === 'None') continue;
+        const singleAward = official_certifications[market];
+        official_certifications[market] = singleAward && singleAward !== 'None'
+            ? [singleAward, award]
+            : award;
+    }
+
+    // Keep the individual awards available to the country totals and exports.
+    const grouped = {
+        ...single,
+        versions,
+        official_certifications,
+        usLive: single.usLive + medley.usLive,
+        usRaw: single.usRaw + medley.usRaw,
+        usCert: single.usCert + medley.usCert,
+        global: single.global + medley.global,
+        certTotal: single.certTotal + medley.certTotal,
+        cMap: Object.fromEntries(COUNTRIES.map(market => [market, single.cMap[market] + medley.cMap[market]])),
+        otherParts: [...single.otherParts, ...medley.otherParts].sort((a, b) => b.units - a.units)
+    };
+    return songs.filter(song => song !== medley).map(song => song === single ? grouped : song);
+}
+
+function songTitleHTML(song) {
+    const titleClass = 'font-bold text-[15px] text-white title-text';
+    if (!song.versions) return `<div class="${titleClass}">${song.title}</div>`;
+
+    return `<details class="song-versions">
+        <summary class="${titleClass}">${song.title}</summary>
+        <div class="song-versions-label">🇺🇸 USA (Certified)</div>
+        <ul>${song.versions.map((version, index) => `<li>
+            <span>${version.title}${index === 0 ? ' (Single)' : ''}</span>
+            ${usCertBadgeHTML(version.official_certifications?.USA)}
+        </li>`).join('')}</ul>
+    </details>`;
+}
 
 function renderNonSingles() {
     const tbody = document.getElementById('nonsingles-tbody');
@@ -1096,8 +1143,10 @@ function usRawCell(item) {
     const sub = surplus > 0
         ? `<div class="col-us-raw-sub">+${surplus.toLocaleString()} not yet counted</div>`
         : '';
+    const share = item.us_share?.basis === 'model_assumption' ? resolveUSShare(item, true) : null;
+    const shareNote = share === null ? '' : `<div class="col-us-raw-sub">${share.toLocaleString('en-US', { style: 'percent', maximumFractionDigits: 2 })} assumed U.S. share</div>`;
     return `<td class="col-us-raw text-center" title="Live estimate (streams + pure sales), before RIAA rounds down to the full million. Not included in certified totals.">
-        ${raw.toLocaleString()}${sub}
+        ${raw.toLocaleString()}${sub}${shareNote}
     </td>`;
 }
 
@@ -1276,23 +1325,25 @@ function renderTables() {
 
     // Songs
     const songsTbody = document.getElementById('songs-tbody');
-    songsTbody.innerHTML = '';
-    computedData.songs.forEach(s => {
+    const songRows = sortVaultRows(songTableRows(computedData.songs), sortState.songs).map(s => {
         grandTotal += s.global;
-        let usLiveObj = getRiaalEligibility(s.usLive);
+        const usLiveObj = getRiaalEligibility(s.usLive);
+        const eligibleBadge = s.versions
+            ? getBadgeHTML(s.versions.map(version => getRiaalEligibility(version.usLive).label).filter(label => label !== 'None'))
+            : getBadgeHTML(usLiveObj.label, false, usLiveObj.isDiamond, usLiveObj.platCount);
         let color = ALBUM_COLORS[s.album_id] || "#bdc3c7";
         
-        let tr = `
+        return `
             <tr>
                 <td>
                     <div class="title-inner">
-                        <div class="font-bold text-[15px] text-white title-text">${s.title}</div>
+                        ${songTitleHTML(s)}
                         <div class="text-[10px] uppercase tracking-widest title-text" style="color: ${color}99">${s.album_id}</div>
                     </div>
                 </td>
                 <td class="col-total text-right">${s.certTotal ? s.certTotal.toLocaleString() : '—'}</td>
                 <td class="text-center">
-                    ${getBadgeHTML(usLiveObj.label, false, usLiveObj.isDiamond, usLiveObj.platCount)}
+                    ${eligibleBadge}
                 </td>
                 <td class="text-center">${usCertBadgeHTML(s.official_certifications?.USA)}</td>
                 ${usRawCell(s)}
@@ -1306,9 +1357,8 @@ function renderTables() {
                 <td class="text-center" style="font-weight:700;color:var(--accent-color)">${s.cMap.Ringtone > 0 ? s.cMap.Ringtone.toLocaleString() : '—'}</td>
             </tr>
         `;
-        songsTbody.innerHTML += tr;
     });
-    songsTbody.innerHTML += buildFooterRow(computedData.songs, 'Singles Total');
+    songsTbody.innerHTML = songRows.join('') + buildFooterRow(computedData.songs, 'Singles Total');
 
     renderNonSingles();
     const reportedAlbumSales = reportedAlbumSalesRows(computedData.albums);

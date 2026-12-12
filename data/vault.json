@@ -122,6 +122,16 @@
       "title": "What Goes Around",
       "album_id": "FutureSex/LoveSounds",
       "pure_sales_us": 2900000,
+      "us_share": {
+        "value": 0.15,
+        "basis": "model_assumption"
+      },
+      "pure_sales_us_basis": {
+        "anchor": 2800000,
+        "anchor_date": "2018-02-04",
+        "evidence": "Billboard reported 2.8 million U.S. digital song sales from Nielsen Music. The Vault uses a later estimate of 2.9 million; the additional 100,000 downloads lack a published source.",
+        "source": "https://justintimberlake.co/2018/02/ask-billboard-justin-timberlake-nsyncs-career-album-song-sales/"
+      },
       "youtubeVideoIds": [
         "TOrnUquxtwA"
       ],
