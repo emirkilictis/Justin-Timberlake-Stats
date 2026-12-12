@@ -103,7 +103,7 @@
       "album_id": "FutureSex/LoveSounds",
       "pure_sales_us": 1000000,
       "official_certifications": {
-        "USA": "Gold",
+        "USA": "Platinum",
         "UK": "Silver",
         "Brazil": "None",
         "Germany": "None",
@@ -127,7 +127,7 @@
       ],
       "official_certifications": {
         "USA": [
-          "1x Platinum",
+          "4x Platinum",
           {
             "level": "Gold",
             "units": 500000,
@@ -191,7 +191,7 @@
       "pure_sales_us": 1600000,
       "official_certifications": {
         "USA": [
-          "1x Platinum",
+          "3x Platinum",
           {
             "level": "Gold",
             "units": 500000,
@@ -313,6 +313,21 @@
         "Australia": "2x Platinum",
         "Canada": "2x Platinum",
         "New Zealand": "4x Platinum",
+        "World": "None"
+      }
+    },
+    {
+      "id": "medley_let_me_talk_to_you_my_love",
+      "title": "Medley: Let Me Talk to You / My Love",
+      "album_id": "FutureSex/LoveSounds",
+      "pure_sales_us": 0,
+      "official_certifications": {
+        "USA": "Gold",
+        "UK": "None",
+        "Brazil": "None",
+        "Germany": "None",
+        "Australia": "None",
+        "Canada": "None",
         "World": "None"
       }
     },
