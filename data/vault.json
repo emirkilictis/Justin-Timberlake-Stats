@@ -322,7 +322,12 @@
         },
         "Australia": "2x Platinum",
         "Canada": "2x Platinum",
-        "New Zealand": "4x Platinum",
+        "New Zealand": {
+          "level": "5x Platinum",
+          "metric": "sales_equivalent",
+          "certified_at": "2026-12-10",
+          "award_source": "https://www.radioscope.co.nz/2024/00/00/single-cert-search/"
+        },
         "World": "None"
       }
     },
