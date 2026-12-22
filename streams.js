@@ -16,43 +16,271 @@ const albumMetData = {
 
 // ── YTD Baseline — yıl değişince sadece bu objeyi güncelle ────
 const CURRENT_YEAR = new Date().getFullYear();
-const YTD_BASELINE_DATE = `${CURRENT_YEAR}-01-01`;
+// https://web.archive.org/web/20260101224329id_/https://kworb.net/spotify/artist/31TPClRtHm23RisEBtV3X7_songs.html
 const YTD_2026_BASELINE = {
-    date: YTD_BASELINE_DATE,
-    career_total: 16_804_299_514,
+    date: '2026-01-01',
+    career_total: 16_687_312_167,
     tracks: {
-        "CAN'T STOP THE FEELING! (from":  1_997_165_198,
-        "FEELING! - Film Version":           136_996_989,
-        "True Colors - Film Version":        108_384_944,
-        "True Colors":                       209_699_774,
-        "Mirrors":                         1_404_622_163,
-        "SexyBack":                        1_283_973_094,
-        "Rock Your Body":                    949_485_070,
-        "Cry Me a River":                    743_635_610,
-        "My Love":                           667_235_675,
-        "Say Something":                     562_371_672,
-        "What Goes Around":                  550_091_404,
-        "Give It To Me":                     471_587_284,
-        "4 Minutes":                         469_728_383,
-        "Love Sex Magic (feat. Justin Timberlake)": 93_373_624,
-        "Love Never Felt So Good":           436_341_531,
-        "Ayo Technology":                    388_645_139,
-        "Holy Grail":                        378_980_701,
-        "Dead And Gone":                     315_775_819,
-        "Suit & Tie":                        287_653_213,
-        "Summer Love":                       276_004_796,
-        "Señorita":                          238_919_223,
-        "Carry Out":                         235_999_425,
-        "The Other Side":                    189_469_777,
-        "Signs":                             168_780_778,
-        "Stay With Me":                      159_831_181,
-        "Selfish":                           152_257_794,
-        "Like I Love You":                   130_249_781,
-        "Filthy":                            126_475_446,
-        "Better Place":                      121_159_121,
-        "Not A Bad Thing - Radio Edit":      116_987_347
+        "6JV2JOEocMgcZxYSZelKcc": ["CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")", 1997165198],
+        "4rHZZAmHpZrA3iH5zx8frV": ["Mirrors", 1404622163],
+        "4Lvc9SbPc0svm9TEoMgFzB": ["SexyBack (feat. Timbaland)", 1283973094],
+        "1AWQoqb9bSvzTjaLralEkT": ["Rock Your Body", 949485070],
+        "7Lf7oSEVdzZqTA0kEDSlS5": ["Cry Me a River", 743635610],
+        "4NeOWqHmlrGRuBvsLJC9rL": ["My Love (feat. T.I.)", 667235675],
+        "1LhMopPAallLeaeNutqbgS": ["Say Something (feat. Chris Stapleton)", 562371672],
+        "4ZrEjG3Vef85NTve8ptC9Q": ["What Goes Around.../...Comes Around (Interlude)", 550091404],
+        "0wbDgMuAoy7O7pL3a69uZx": ["Give It To Me", 471587284],
+        "1oHClQEgDmmbcEx12Kc5nZ": ["4 Minutes (feat. Justin Timberlake & Timbaland)", 469728383],
+        "48td6xvpokdYwvbl3JIiXP": ["Love Never Felt So Good", 436341531],
+        "6kfQDanT6Buh4Wu73ghbav": ["Ayo Technology", 388645139],
+        "37jTPJgwCCmIGMPB45jrPV": ["Holy Grail", 378980701],
+        "7IhsLJMqdxoo7YAZjaSMru": ["Dead And Gone", 315775819],
+        "6vt0I1cw1YmAIKDJvHVIM5": ["Suit & Tie (feat. JAY-Z)", 287653213],
+        "1MBM7CyZbwJpVbbZJnHHRg": ["Summer Love", 276004796],
+        "0aj2QKJvz6CePykmlTApiD": ["Señorita", 238919223],
+        "2DHc2e5bBn4UzY0ENVFrUl": ["Carry Out (Featuring Justin Timberlake)", 235999425],
+        "7xvqJlCB4eStxxMjFJyYuo": ["True Colors", 209699774],
+        "463PQggkmk5tTw8ug0ahOX": ["The Other Side (from Trolls World Tour)", 189469777],
+        "4HSAJpNocVNJbwbQvtCMdO": ["Signs", 168780778],
+        "5lfWrciYtohtIMVDVZd0Rf": ["Stay With Me (with Justin Timberlake, Halsey, & Pharrell)", 159831181],
+        "64WL36LvfiLGQJIDqLPAwB": ["Selfish", 152257794],
+        "4sQmCQUZcnBPaVm4dEUKv7": ["CAN'T STOP THE FEELING! - Film Version", 136996989],
+        "6W2Ef5Ph6ILTUAedoQ3QIv": ["Like I Love You", 130249781],
+        "5ZpjODX6OH1xZs3AOewTO6": ["Filthy", 126475446],
+        "1bHnRc60O1N0l3PbHjaKyK": ["Better Place (From TROLLS Band Together)", 121159121],
+        "1JY9hsqLWZ3JB3K39Ve1xF": ["True Colors - Film Version", 108384944],
+        "1QvPIlDwzql2ub5MCyYa78": ["September - from DreamWorks Animation's \"TROLLS\"", 105705858],
+        "6ToFxXRBtl5TJFEyIoYK3f": ["Mirrors - Radio Edit", 105110594],
+        "2986J0T5CGwJGY3aqgANtE": ["Hair Up", 100101096],
+        "7xdmTEHRbgQuLR8KpRLLnn": ["Love Sex Magic (feat. Justin Timberlake)", 93111584],
+        "2wZTnl0pPFr3HBcyXfOaVJ": ["Until The End Of Time (with Beyoncé)", 90310659],
+        "2zpQ30BpR6teeCeivQoo5p": ["Motherlover", 85433935],
+        "62cYasTwBy6Y7pstdSTmHu": ["LoveStoned / I Think She Knows Interlude", 85094017],
+        "0mjYtnWmbZm5WrAwn4P7yD": ["Bounce - Album Version (Edited)", 80022415],
+        "4pEaGoTSSU7YKu4hqor9Na": ["Drink You Away", 78521283],
+        "5mIqtDBiw3rqMxsJc4UVM6": ["TKO", 78032539],
+        "3qaHzxjNtFU7QiEuhGx70x": ["Sin Fin", 74503762],
+        "0R03f3Axt495bkgGhivLEe": ["What Goes Around...Comes Around - Radio Edit", 69710685],
+        "7ELtAKka2YiZRclp70wZ6F": ["Better Place (Family Harmony)", 64290379],
+        "773hekg7UEdbGvv3lJ3CmV": ["Pusher Love Girl", 58673545],
+        "3nB82yGjtbQFSU0JLAwLRH": ["Not a Bad Thing", 57619455],
+        "0a4ZGSRZOgspQy2HYzU82l": ["Take Back the Night", 56565715],
+        "6jT85s2dZ55HBqjXYi2rfI": ["Supplies", 56038700],
+        "2mHw0KoEyDw8Yaw3yPoke6": ["3D (Justin Timberlake Remix)", 54906908],
+        "4dNKAlFAjUqelFX5ganK7Y": ["Perfect", 52601021],
+        "3KnLHwhRhJGuQM822JVSoI": ["Morning Light (feat. Alicia Keys)", 50041823],
+        "3IxRWXccxjVsUjyQZnKqYa": ["What U Workin' With?", 48996371],
+        "02xkg0KUfiytfbnwAevy1p": ["BroZone's Back", 47101614],
+        "4mQVHEjrnuUd7G5IVhSYTk": ["Suit & Tie (feat. JAY Z) (feat. JAY-Z) - [Radio Edit]", 46676572],
+        "79MOydAvZYm8nyyzd6fiVi": ["Tunnel Vision", 45768476],
+        "4KTU5aa5s547f1JF5DImhF": ["Man of the Woods", 44633023],
+        "4CfYxSs4Dr8KWORCmN3hom": ["That Girl", 44342046],
+        "7z0JDE4w67HXt5lEWsU2Hj": ["Strawberry Bubblegum", 40493365],
+        "365CXcD4ijaTLbhfaDrlfw": ["Trolls 2 Many Hits Mashup", 37821661],
+        "4YLtrBhzjsI2LT6ybXQHeD": ["SoulMate", 36050884],
+        "1bxa0TPdBMHPeZFHe0adCw": ["Don't Slack (from Trolls World Tour)", 35388421],
+        "0ZjmrnH5Uh4WD1L29NTcUs": ["Just Sing", 35134009],
+        "60VtX59NsRINDnObbDtH7G": ["Dick In A Box", 34646767],
+        "4IXfh4oDXz88MnB9NihplU": ["Chop Me Up (feat. Timbaland & Three-6 Mafia)", 33633586],
+        "1mo8r5EwAfNElDFOQNgcQ8": ["Trolls Wanna Have Good Times", 33171499],
+        "3qYCfox9txQoEQAG0mbwd5": ["FutureSex / LoveSound", 32214260],
+        "5P2VkMhz1Rod5OAbxsplgr": ["Drown", 31790031],
+        "7I7EnQnVJH1uSJ0cSQKPuu": ["Don't Hold the Wall", 31069845],
+        "6fvqvUQr12qghH4N8gpAch": ["Believe (feat. Justin Timberlake)", 30623899],
+        "2AobDJxjDp5TbxGdR3JGen": ["Let the Groove Get In", 30468613],
+        "0WlyAqDjzGdxVtwRTQkm5q": ["Losing My Way", 30019563],
+        "21vLEEtCTBS6fxw1TuPJAy": ["It Takes Two", 29938861],
+        "139tsLjqIp7RJo22lAaTPs": ["Just Sing (Trolls World Tour)", 29788583],
+        "7H26V1eqId2OhZbLdFtqlP": ["Until the End of Time", 28341171],
+        "0Yoeisa38KqsDNnDywPVlM": ["Winner (feat. Justin Timberlake & T.I.)", 27220573],
+        "06aFFobYGQNlyqXcEmYPSm": ["Blue Ocean Floor", 26425956],
+        "1RUubW9fHtIYwjl588PrhZ": ["Brand New (with Justin Timberlake)", 26166079],
+        "5orUhwRVuVCtRYxg3FzidD": ["3-Way (The Golden Rule)", 24853796],
+        "7GfhZZq8plOVTeqsDMbftc": ["Higher Higher", 23903460],
+        "0MBRKCgePXewM1iBQiPn7Q": ["Keep Going Up (with Nelly Furtado & Justin Timberlake)", 23434142],
+        "1vMuSYlp2Im8Gpj6JxRJfj": ["Medley: Let Me Talk to You / My Love (feat. T.I.)", 23318707],
+        "5nXCPrnVY5MGaCIjOw6IrA": ["Give It To Me", 22814134],
+        "1KAhsLqLYiqCZ1G8ljKDtB": ["Midnight Summer Jam", 22726501],
+        "03GJyQfnhwq8f4NK5sOxO5": ["Medley: Summer Love / Set the Mood (Prelude)", 22359860],
+        "7xxEK0MQvkME1LSS2cIW7R": ["Spaceship Coupe", 22333155],
+        "7AZiiOuTA8WPWJ7vEdFmue": ["Let's Get Married", 21917426],
+        "5mSVnabiC2NDVIGfW3Znc4": ["Parent Trap (feat. Justin Timberlake)", 21600617],
+        "4FcvYEVtmB0UuIPbdzwqsH": ["Cabaret (feat. Drake)", 21439800],
+        "7dBT63cDF9a76fAJyvRXCT": ["No Angels", 20179688],
+        "3uAPRSXcJo3kgdFWAQjy1R": ["Family", 19903470],
+        "0tsiZxE0FnaganbRLQx5Ru": ["Murder (feat. JAY-Z)", 19787988],
+        "2G2U56mtnq7zRLNEjv3QZK": ["Perfect for Me", 18383108],
+        "6GZLkw95zCwYmLEFMcFBmh": ["Breeze Off the Pond", 18077265],
+        "7AzunAhx3JfoHxYS5N6KVx": ["TKO (Black Friday Remix) (feat. J. Cole, A$AP Rocky & Pusha T)", 17914144],
+        "62xFtXfi1MpX9Mqyv4rZzl": ["It's All Love", 17542523],
+        "3mNfKVgSiejiZYmFRVjNbQ": ["Montana", 17099096],
+        "13KLgTgYlAw8uABDLJsOsQ": ["Amnesia", 16437280],
+        "7sFV6eCWpWPjazh5nyLwka": ["You Got It On", 16409096],
+        "6mMXHtmyjORXfbZk87csDk": ["Gimme What I Don't Know (I Want)", 15846416],
+        "6DyMrh39uJ04o3S1uZdpg4": ["Give It To Me - Sped Up Remix", 15769692],
+        "2nkgheWHUUB3iuxX0CP183": ["Better Days", 15738296],
+        "249c7UYQRwLb8tUykq8IwX": ["Sauce", 15677451],
+        "1a8051h021Rfl01OhAjjV6": ["Wave", 15604808],
+        "6zkOYq38NO7KNnufE0MuQo": ["Damn Girl (feat. will.i.am)", 15386002],
+        "7BukHDlNfu4Ql7NATH6YIz": ["My Style", 15176792],
+        "1iebvc2gYV8wni1jana3Uk": ["(Oh No) What You Got", 14643029],
+        "01r1q2OykW2e3L17kB5bi3": ["Last Night", 14281209],
+        "0Gasl1wiqhENYa8RskLpPw": ["(Another Song) All Over Again", 13983318],
+        "1xs5R1koW93bXtXD2s59nR": ["ICU (with Justin Timberlake) - Remix", 13645256],
+        "0qpCwx9VYn7yR3d3YdT5Wd": ["Take It From Here", 13437095],
+        "3jthkYuDqzNeybhSlJ6a91": ["Only When I Walk Away", 13283371],
+        "7Bt9Bkeyo0Ch7SEhyMxtVf": ["Flannel", 12962286],
+        "2zgixZ9dKXRTYaDlbKWcqO": ["True Blood", 12550698],
+        "58SAJo2ZxqMirQl41CHCN6": ["Paradise (feat. *NSYNC)", 12244745],
+        "7uyUXNyOEJUkYV3LbcHeow": ["Livin' Off the Land", 11947782],
+        "5GrXtQYnHaS8UE4rXDqyO0": ["Young Man", 11738927],
+        "5Gq7IN29DbgUO8Ris1TZKl": ["Sexy Ladies", 11584097],
+        "6VjGPadARCQTjvpEGXbIOY": ["Love Train", 10390247],
+        "3HaW1TqoBUrTwEYmtguKTa": ["Dress On", 10210123],
+        "5ltBz3a5wh9IWwdhBaHu4j": ["The Hard Stuff", 10040478],
+        "1A3HUsPzNcHSpZdNIGH1oH": ["Hers (interlude)", 10000313],
+        "1JY6MRKWYcwGFuoigKpIHY": ["The Woods (feat. Justin Timberlake)", 9631053],
+        "0TAvqTEYJoXRnt12oNN4MG": ["The Other Side (from Trolls World Tour) - Oliver Heldens Remix", 9365236],
+        "6fS0rs4tiEgBMEB2Ln586G": ["LoveStoned / I Think She Knows - Radio Edit", 9178134],
+        "6psdUDK8ojdMj563fniLfm": ["Release", 9034617],
+        "0q7z99dIbw37rabJtGBZt5": ["Work It", 8843892],
+        "3hsyh6h2KU3VNFYPHBUXlm": ["Holiday", 8716159],
+        "39q69v4D15oSshBmlJrkmW": ["Set the Mood Prelude / Until the End of Time", 8647218],
+        "5r757MKjSoampJi977D1QO": ["Nothin' Else", 8609794],
+        "0uxjxRAqlPEUwQh9db0pCP": ["My Kinda Girl", 8362280],
+        "7EyPlDGPpC3AErzZqTV15w": ["F**kin' Up The Disco", 8263447],
+        "3Z3d5npIzC9isxeMksTbGL": ["Say Something (feat. Chris Stapleton) - Live Version", 7804932],
+        "3DxnAINrl5zqnOtC78QBzq": ["Medley: Sexy Ladies / Let Me Talk to You (Prelude)", 7581891],
+        "5kITa8Gs3YfGesjUq6vraw": ["JUST BE (feat. Justin Timberlake)", 7368938],
+        "3vtl3lgLp9vAABODZv6JPy": ["Technicolor", 7012006],
+        "75oCWawRGfinrrZuuYiKoP": ["Give It To Me - Instrumental", 6825205],
+        "547DBSmURHs1EjJlC4zviI": ["Still On My Brain", 6753578],
+        "1EEwfP7Trp1E52C40kCWcc": ["Let's Take A Ride", 6409911],
+        "5DIkmpzdunkmEo8yNukpJG": ["Liar (feat. Fireboy DML)", 6332286],
+        "0wGlWyLEXXjeBTpNIPFii0": ["Together Now", 6324380],
+        "3rPDcjQNtOK0gey9Gu1tZ2": ["Body Count", 6253082],
+        "09N8D0V8rZm1JEOmNYKrKr": ["Never Again", 6217779],
+        "0Uylze4Tm90D2PnV5MhJkw": ["Flame", 6178826],
+        "4JPUczRPGOplT9NzidyNYv": ["Play", 6175558],
+        "5ZV3eCXf2VOjx3UezDke4i": ["Memphis", 6050109],
+        "6S8hzeDFZmsJbQCO3w97Zz": ["Stay With Me (Part 2) (with Justin Timberlake, Halsey & Pharrell)", 5689250],
+        "09xqp9eObeCLsRfyHadWow": ["Sanctified (feat. Tobe Nwigwe)", 5609952],
+        "0StBfgNFZONIgSDSAdkW8s": ["Innocent", 5329202],
+        "7FH61sH4WlBrYWzGPvWERj": ["The Other Side (from Trolls World Tour) - Ovy On The Drums Remix", 5281544],
+        "44FZ6TP6a75s7eU62nHBZ3": ["(And She Said) Take Me Now", 5234936],
+        "7EfyuEF9QHZbh9vrOtIaXk": ["Infinity Sex", 5165848],
+        "4CH3LNUhH2v5lUpAk4SDoI": ["My Favorite Drug", 4845763],
+        "3hKp94BXUs5r7xBF3lEkhP": ["Imagination", 4631246],
+        "5b7bLfTz2AtmfKdF1BQHxs": ["Love & War", 4602421],
+        "39Fp08QFko8zyYjNbuhJJf": ["Falling Down (feat. Justin Timberlake)", 4542882],
+        "2aO1wo2q6I5WNIT4cqqgDb": ["Right For Me", 4511736],
+        "29y7SefBsoyZNRtaTp6PUd": ["Can't Believe It Remix (feat. Justin Timberlake)", 4447093],
+        "0qLljKHqotNMhwfbGbqLxc": ["Sexy Ladies (feat. 50 Cent) - Remix", 4427829],
+        "0YInrpVFC85pWh0xLzYbEx": ["LoveStoned / I Think She Knows - Tiësto Remix", 4393280],
+        "1PYPXNQxVceSkvTv1niwDa": ["So", 4178123],
+        "66LTNuQSnUtPGxvZdv1Num": ["The Holla-Day For You", 3984405],
+        "369m6KUvZ2ANGGYn41AneD": ["Rock Your Body - Paul Oakenfold Mix", 3962843],
+        "6GFAI795uiBVoAdvAtWo5J": ["Double-Down Speed Round", 3781245],
+        "4rpUSdGK2WBF9TpQ1Oaquj": ["What Lovers Do", 3570527],
+        "13HiWKJ4hcGhzPsyuhNWgq": ["Electric Lady", 3451862],
+        "1sYEmRdY9jBL4SKnQKd74m": ["Alone", 3323527],
+        "2xBuDQ5M3YDyiQXhoIr41B": ["SexyBack (feat. Timbaland) - Linus Loves Remix (Edit)", 3273001],
+        "38lNQQzolUE5hjDI73ndCX": ["Blindness", 3199197],
+        "4tTa7wGEbHjXygPpxlpSPW": ["Gone", 3133684],
+        "4dIsN2guSspjBWvvgSCZ2s": ["Conditions", 3108383],
+        "4HI18tq5IScHJDkP3dG8Pq": ["TKO - Radio Edit", 2937861],
+        "7x94lS0k2NFInyHEO1DAyg": ["SexyBack (feat. Missy Elliott & Timbaland) - DJ Wayne Williams Ol' Skool Remix", 2717342],
+        "5IqInwwsuETolsprfOFwzR": ["Love Never Felt So Good - DM CLASSIC RADIO MIX", 2715502],
+        "6PfXAlQQ9S8sas54JYre3G": ["I'm Lovin' It", 2663176],
+        "0LKsKNbx1NhGRzGSVBHH1F": ["Signed, Sealed, Delivered (I'm Yours)", 2633485],
+        "7ndgCDgbDloPWzSScLxO7a": ["One of Those Stories", 2483827],
+        "1RHZ8N3GgdHve35MjjaKiB": ["Love Never Felt So Good - DM-FK CLASSIC TRIBUTE MIX", 2424738],
+        "6dbiDALMmGMwVJDwMbmJ5H": ["Floatin' (feat. Justin Timberlake & will.i.am)", 2303364],
+        "1CtvmX33OzZakoFD2eEQPz": ["History of Rap (feat. Justin Timberlake)", 2076703],
+        "1GBtvDSR3e5D5GJAYIYhEc": ["Better Days - Live", 1982037],
+        "25NkcT7TmouX0WL0cNWDmS": ["Señorita - Radio Edit", 1899542],
+        "1l8NNLlT7U4TK6lYMmbFWS": ["SexyBack (feat. Timbaland) - Pokerface Remix", 1808062],
+        "2EuUGWDQgEIshii7eAe7Yn": ["Love Sex Magic (feat. Justin Timberlake) - Jason Nevins Sex Club Radio Mix", 1793659],
+        "3LJFrhEj9PV2sXRuBBjLSv": ["Cry Me A River - Dirty Vegas Vocal Mix", 1781286],
+        "6fkNie9Htv9m10v4AVmJxv": ["LoveStoned / I Think She Knows - Justice Remix", 1753767],
+        "34mVMU0haBu1EDZdocO3d3": ["What Goes Around...Comes Around - Sebastien Leger Remix (Radio Edit)", 1546688],
+        "20jOsMIRxEw7FP6YwQBC8E": ["My Love - Steve Angello & Sebastian Ingrosso Mix", 1319393],
+        "2xbXGBWnBUB8UwaO7WCfUz": ["Together Now - TROLLS Holiday in Harmony", 1269338],
+        "44zeGd2u45Ih2y91DNm2Cr": ["My Love - Paul Oakenfold Radio Edit", 1262294],
+        "5Jjdx7PGSQ5ZqKJSxRgs9m": ["You’ll Be There (with Justin Timberlake)", 1253537],
+        "5SuuMj9wyCefIhtAiGwqpy": ["Temerity", 1240791],
+        "1lFy7Wy8KzUYIDyIuWpQWA": ["It's Just Its Nature", 1237415],
+        "0jV7KEVoBHGMuXxSiOPghx": ["She Likes the Rain", 1206063],
+        "5CORNAMvxPl6uCikCsq1Ei": ["What Goes Around...Comes Around - Instrumental", 1195779],
+        "3I1iAdgSIR0HvDRVXmQ2RC": ["The Shit", 1158531],
+        "16QhdkYz0dVCRCpD5altlr": ["Give It To Me (Laugh At Em) Remix", 1157252],
+        "7bKCVaVXZghGIJeTpxHuti": ["SexyBack (feat. Timbaland) - Linus Loves Remix", 1147345],
+        "6Hd8Lb2nxObpvWUk1KJbKs": ["Loose Ends - Album Version (Edited)", 1116959],
+        "2TaiR6M52KpXFixqUcYbv2": ["Release - Album Version (Edited)", 1109860],
+        "4r8O8EtCwcr4a5E7nMFPCn": ["Boutique In Heaven", 1050871],
+        "3veLgkblb1PumDfpaOZUUH": ["Like I Love You - Basement Jaxx Vocal Mix", 1032597],
+        "6fJ0JLbEYWFvuR6m9siWnQ": ["Shades", 1018861],
+        "3F0rUk4uzRRkpeKTioidOA": ["Rock Your Body - Sander Kleinenberg's Just In The Club Mix", 990579],
+        "16iTFWBvDfUKqC22bmZigz": ["That We Matter", 941779],
+        "3UC8vzNi4oELxLnEBhT0SM": ["I Designed It", 939433],
+        "3VLN518tJqkt9ssNUalspi": ["T-Bup", 907537],
+        "20DJ04USrTcfez2O208WLe": ["Señorita - Num Club Mix", 896059],
+        "3Wi8YXCocZljlPAINe0Vqe": ["I'm Sorry", 884125],
+        "1JFeZSazt9XiyT2Pnusnm3": ["Pajamas", 866155],
+        "3Gc8BMOwC8usgUcIKMe8Hl": ["The Only Promise That Remains", 798584],
+        "7txHCetvxNJeJzATqI0NBc": ["The Journal", 798369],
+        "6DP0F7BkKS2oFNx1iPc6HM": ["The Detritus", 786547],
+        "3tnaEuvez9UIOuAZ8VSnQB": ["A Phenomena", 754560],
+        "66sNSzsGcTCmOE676ewSG0": ["The Munchies", 727193],
+        "15bYoyXunRDOJRNSwEv0r0": ["Wink and a Mug", 721632],
+        "0h1uYPgv4oW8YzYhLB3rnb": ["My Love (feat. T.I.) - Ibiza Is Burning Radio Edit", 705975],
+        "6vwT00ziPQrnuiPU3zOrWk": ["It's a Raft", 694296],
+        "6gSKDFZFYGKcwdPXQhQHfl": ["As Dreamers Do", 694106],
+        "5DU3rpBehYnsZZX9nHpTzj": ["As Dreamers Still Do", 693855],
+        "2Osi92TGv9RrttG4WB5qOW": ["Treads", 684736],
+        "2rjq6lZ4C6XyeTBR8XWrU6": ["The Ballad of David Pearlman", 680873],
+        "759Kh9ltiV6DoANJOMvmEv": ["4 Minutes (feat. Justin Timberlake & Timbaland) [Bob Sinclar Space Funk Edit] - 2022 Remaster", 679775],
+        "0zLAjn50Tax4Wu8ch4t1cS": ["The Whole World is Crazy", 670189],
+        "1yGFj2Npn2pPSLwCjtgYLL": ["The Nature (feat. Justin Timberlake)", 663350],
+        "0skGOyaQfhNnW8P19Tmeie": ["She Was...", 654180],
+        "3oGMFp6C39OI7NQZ2udVSy": ["Like a Hurricane", 642369],
+        "08AUnsfZH29IYesfRILdot": ["Now We Just Need Some Help", 636558],
+        "5SwxDD2Koe5WFilKD75fdP": ["Love Never Felt So Good - DM EPIC DUB MIX", 598841],
+        "2rXovB7Zco7nc3nTHXKJoh": ["My Love (feat. T.I.) - Instrumental", 582662],
+        "1cgfzgo5SOFJQ5SaATPuVW": ["The People that Left a Mark", 577414],
+        "66SALDUR3QX5OQMixTIS4V": ["Really Something", 569378],
+        "4zqQwqfJ0flnfjAJY7A65c": ["We'll Make It", 549084],
+        "1gJ6GmW6fLbFeS34rshgON": ["My Style - DJ Premier Remix", 546573],
+        "3PvZ6Lcj7qYtMhhT9962nV": ["It's Just Our Story", 545317],
+        "4mfTJE94p31bxmHdbdR0Ma": ["SexyBack (feat. Timbaland) - Armand's Mix", 502989],
+        "4XxsLjUI46DLiijRYb5VMe": ["Work It - Album Version (Edited)", 477581],
+        "19TDe67uWLsz0lQ1eeuKuY": ["What Goes Around...Comes Around - Junkie XL Small Room Mix", 446295],
+        "4Mmrd7l1g6328lGl7xVyPI": ["Family - Demo", 422600],
+        "4RRLDVHXVGvtWytIQr0J6V": ["What Goes Around...Comes Around - Paul van Dyk Club Mix", 363697],
+        "5xF206bEk7nXbgrJVs0fo5": ["Bounce - Instrumental", 312479],
+        "2KbPauJ1zCKHmdPUnfP90O": ["What Goes Around...Comes Around - Mysto & Pizzi Main Mix", 309369],
+        "6JXyYVlbMgmDxJovjREsAU": ["Get Out", 303890],
+        "2jPDxnupAc2AYeUtLwFZWM": ["My Love (feat. T.I.) - Linus Loves Remix", 300096],
+        "5r2g5UiPQfUECwPgXNBqfk": ["Work It - Copenhaniacs Remix", 288659],
+        "3zTU04mYmOmGiBBYW1Afj0": ["LoveStoned/I Think She Knows - Don Zee Remix - Radio Edit", 243808],
+        "4xb4P1z9yieoHp3UTKtiUK": ["My Love (feat. T.I.) - Ibiza Is Burning Mix", 239844],
+        "36Tv8cgjqoilVCSaiZZMwT": ["What Goes Around...Comes Around - Quentin Harris Mix", 192683],
+        "1d299Xu77BNefnRtrZ4r6k": ["Sanctified (feat. Tobe Nwigwe)", 186628],
+        "6D7DBoDFoJ76VLVtDwa7CR": ["LoveStoned/I Think She Knows - Don Zee Remix", 186140],
+        "7GlceNdQ4wwQSc9F1GM9Cz": ["What Goes Around...Comes Around - Junkie XL Big Room Extended Mix", 185424],
+        "3nPrXnPx0jKRH2FVm82UJx": ["Falling Down (feat. Justin Timberlake) - Radio Edit", 184334],
+        "1bhDI3FxYjtvJZ0z6Bumx4": ["SexyBack (feat. Timbaland) - Tom Novy Ibiza Dub", 176674],
+        "0ICPCqK5g3zagynFkt1jDX": ["LoveStoned/I Think She Knows - Matrix & Futurebound Extended Remix", 151552],
+        "72Y2HKafWKIILRju52I2Fo": ["LoveStoned/I Think She Knows Interlude - Femi Fem & T-Money Funketeria Mix - Extended", 143956],
+        "2IN4LfVxAojbiLkDQDF0in": ["Until The End Of Time (with Beyoncé) - Julian Bunetta Remix", 140978],
+        "07jZ913FZCUkclf87PaUsF": ["Love Sex Magic (feat. Justin Timberlake) - PokerFace Club", 132020],
     }
 };
+const januaryTotals = new Map();
+for (const [title, total] of Object.values(YTD_2026_BASELINE.tracks)) {
+    const key = normalizeKworbTitle(title);
+    januaryTotals.set(key, (januaryTotals.get(key) || 0) + total);
+}
 
 // ── Modül Durumu (Sort + Cached Data) ─────────────────────────
 let _tracksData   = [];   // { title, total, daily, real7d, real7dEst, real30d, real30dEst, ytd }
@@ -83,34 +311,25 @@ const albumCovers = {
 
 // --- 2. YARDIMCI FONKSİYONLAR ---
 
-function getTrackYTDBaseline(liveTitle) {
-    // Baseline anahtarları "* " prefix'i olmadan yazıldı — canlı başlığı normalize et,
-    // yoksa aşağıdaki exact-match kuralları (Love Sex Magic gibi) hiç tutmuyor.
-    const lower = normalizeKworbTitle(liveTitle);
-    // Anahtarlar da aynı normalizasyondan geçmeli — "Suit & Tie" gibi anahtarlar
-    // normalize edilmiş canlı başlıkla ("suit and tie ...") aksi halde eşleşmez.
-    // Try exact match first
-    for (const key in YTD_2026_BASELINE.tracks) {
-        if (normalizeKworbTitle(key) === lower) {
-            return YTD_2026_BASELINE.tracks[key];
-        }
-    }
-    // Try fuzzy match, checking longer keys first to ensure specific matches win
-    const keys = Object.keys(YTD_2026_BASELINE.tracks).sort((a, b) => b.length - a.length);
-    for (const key of keys) {
-        const keyLower = normalizeKworbTitle(key);
-        if (lower.includes(keyLower)) {
-            // Special rule for '4 minutes'
-            if (keyLower === '4 minutes' && lower !== '4 minutes') {
-                continue;
-            }
-            if (keyLower === 'love sex magic (feat. justin timberlake)' && lower !== 'love sex magic (feat. justin timberlake)') {
-                continue;
-            }
-            return YTD_2026_BASELINE.tracks[key];
-        }
-    }
-    return null;
+// Renamed recordings and reissued Spotify IDs in the December Kworb table.
+const januaryIds = new Map([
+    ['2KJNLv7wty3DYz8hT0J1Up', '0wbDgMuAoy7O7pL3a69uZx'],
+    ['2Anhf9xlNAdYxOIuSiP2Vb', '5nXCPrnVY5MGaCIjOw6IrA'],
+    ['2p3kcHZccLax2ANALiZ3sS', '4XxsLjUI46DLiijRYb5VMe']
+]);
+const januaryAliases = new Map([
+    ['bounce', '0mjYtnWmbZm5WrAwn4P7yD'],
+    ['3d - justin timberlake remix', '2mHw0KoEyDw8Yaw3yPoke6'],
+    ['loose ends', '6Hd8Lb2nxObpvWUk1KJbKs'],
+    ['give it to me (laugh at em) - remix', '16QhdkYz0dVCRCpD5altlr']
+]);
+function getTrackYTDBaseline(title, spotifyId) {
+    const key = normalizeKworbTitle(title);
+    // Kworb now reports one combined Sanctified row.
+    if (key === 'sanctified (feat. tobe nwigwe)') return januaryTotals.get(key);
+    const id = januaryIds.get(spotifyId) ?? spotifyId;
+    return YTD_2026_BASELINE.tracks[id]?.[1] ?? januaryTotals.get(key)
+        ?? YTD_2026_BASELINE.tracks[januaryAliases.get(key)]?.[1] ?? null;
 }
 
 function fmtNum(n) {
@@ -249,48 +468,10 @@ function getCleanSnapshotDelta(liveStats, snapshot, days) {
 }
 
 function getCleanYTDDelta(liveStats) {
-    let cleanDelta = 0;
-    const ytdDays = getYTDDaysElapsed();
-
-    aggregateTracksByTitle(liveStats.tracks).forEach(track => {
-        const baseline = getTrackYTDBaseline(track.title);
-        if (baseline !== null) {
-            let trackDelta = track.total - baseline;
-            if (trackDelta < 0) trackDelta = 0;
-
-            const dailyEst = getTrueDailyAverage(track.daily || 0);
-            const expectedGrowth = dailyEst * ytdDays;
-            const maxReasonable = Math.max(5_000_000 * (ytdDays / 7), expectedGrowth * 3);
-
-            if (trackDelta > maxReasonable) {
-                console.warn(`[YTD Anomaly] Track: "${track.title}", Delta: ${trackDelta}, Max Reasonable: ${maxReasonable}. Estimating YTD growth: ${expectedGrowth}`);
-                trackDelta = expectedGrowth;
-            }
-            cleanDelta += Math.round(trackDelta);
-        } else {
-            // Track was not in the baseline.
-            // If it is a new release in CURRENT_YEAR, we assume it had 0 streams on Jan 1.
-            let isNewRelease = false;
-            const lowerTitle = track.title.toLowerCase();
-            for (let key in songToAlbumMap) {
-                if (lowerTitle.includes(key.toLowerCase())) {
-                    const albName = songToAlbumMap[key];
-                    if (albumMetData[albName] && albumMetData[albName].year === CURRENT_YEAR) {
-                        isNewRelease = true;
-                    }
-                    break;
-                }
-            }
-            if (isNewRelease) {
-                cleanDelta += track.total;
-            } else {
-                // Otherwise, it's an old song newly tracked, so we estimate its YTD growth
-                const dailyEst = Math.min(getTrueDailyAverage(track.daily || 0), MAX_TRACK_DAILY_EST);
-                cleanDelta += Math.max(0, Math.round(dailyEst * ytdDays));
-            }
-        }
-    });
-    return cleanDelta;
+    return liveStats.tracks.reduce((sum, track) => {
+        const start = getTrackYTDBaseline(track.title, track.spotifyId);
+        return start === null ? sum : sum + Math.max(0, track.total - start);
+    }, 0);
 }
 
 function getUTCDateString(daysAgo = 0) {
@@ -529,7 +710,8 @@ function analyzeKworbData(htmlInput) {
             let valTotal = parseInt(cols[1].textContent.replace(/,/g, ''), 10) || 0;
             let valDaily = parseInt(cols[2].textContent.replace(/,/g, ''), 10) || 0;
 
-            stats.tracks.push({ title, total: valTotal, daily: valDaily });
+            const spotifyId = cols[0].querySelector('a')?.href.match(/track\/([a-zA-Z0-9]+)/)?.[1];
+            stats.tracks.push({ title, spotifyId, total: valTotal, daily: valDaily });
 
             let matched = false;
             for (let key in songToAlbumMap) {
@@ -1162,7 +1344,11 @@ async function initStreamsDashboard() {
         const ytdDays   = getYTDDaysElapsed();
         if (ytdEl) { ytdEl.textContent = '+' + ytdDelta.toLocaleString('en-US'); ytdEl.classList.remove('loading'); }
         if (ytdStatus) {
-            ytdStatus.textContent = `Since Jan 1 · ${ytdDays} days · ~${Math.round(ytdDelta / ytdDays).toLocaleString()}/day avg`;
+            const matched = liveStats.tracks.filter(t => {
+                const start = getTrackYTDBaseline(t.title, t.spotifyId);
+                return start !== null && t.total >= start;
+            }).length;
+            ytdStatus.textContent = `Since Jan 1 · ${matched} matched recordings · ~${Math.round(ytdDelta / ytdDays).toLocaleString()}/day avg`;
             ytdStatus.classList.add('ok');
         }
 
@@ -1170,7 +1356,7 @@ async function initStreamsDashboard() {
         _tracksData = liveStats.tracks.map(track => {
             const hist7Track  = getTrackFromSnapshot(track.title, snap7);
             const hist30Track = getTrackFromSnapshot(track.title, snap30);
-            const ytdBaseline = getTrackYTDBaseline(track.title);
+            const ytdBaseline = getTrackYTDBaseline(track.title, track.spotifyId);
 
             let real7d = null, real7dEst = false;
             if (hist7Track && track.total > hist7Track.total) {
@@ -1188,7 +1374,7 @@ async function initStreamsDashboard() {
                 real30dEst = true;
             }
 
-            const ytd = (ytdBaseline && track.total > ytdBaseline)
+            const ytd = (ytdBaseline !== null && track.total >= ytdBaseline)
                 ? track.total - ytdBaseline
                 : null;
 
