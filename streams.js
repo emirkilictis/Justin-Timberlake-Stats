@@ -723,8 +723,6 @@ function renderAlbumsTable() {
             ${weekly7Cell}
             <td style="color:#a78bfa;font-weight:600;vertical-align:middle;">
                 ${album.ytd === null ? '—' : fmtDelta(album.ytd)}
-                ${album.ytd !== null && album.ytdCount < album.trackCount
-                    ? `<small style="display:block;">${album.ytdCount}/${album.trackCount} tracks</small>` : ''}
             </td>
             <td style="vertical-align:middle;color:${barColor};font-weight:700;">${album.pctDaily.toFixed(1)}%</td>
             ${eoyCell}
@@ -1260,8 +1258,6 @@ async function initStreamsDashboard() {
                 total: album.total,
                 daily: album.daily,
                 ytd,
-                ytdCount: tracked.length,
-                trackCount: albumTracks.length,
                 real7d,
                 pctDaily,
                 eoyProjected,
