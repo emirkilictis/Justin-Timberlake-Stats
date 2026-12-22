@@ -669,6 +669,9 @@ function renderAlbumsTable() {
             case 'total':  return dir * (a.total - b.total);
             case 'daily':  return dir * (a.daily - b.daily);
             case 'real7d': return dir * ((a.real7d ?? -Infinity) - (b.real7d ?? -Infinity));
+            case 'ytd':
+                if (a.ytd === null || b.ytd === null) return Number(a.ytd === null) - Number(b.ytd === null);
+                return dir * (a.ytd - b.ytd);
             case 'pct':    return dir * (a.pctDaily - b.pctDaily);
             case 'eoy':    return dir * (a.eoyProjected - b.eoyProjected);
             case 'milestone': {
@@ -718,6 +721,11 @@ function renderAlbumsTable() {
             <td style="vertical-align:middle;">${fmtNum(album.total)}</td>
             <td class="positive-trend" style="vertical-align:middle;">${fmtDelta(album.daily)}</td>
             ${weekly7Cell}
+            <td style="color:#a78bfa;font-weight:600;vertical-align:middle;">
+                ${album.ytd === null ? '—' : fmtDelta(album.ytd)}
+                ${album.ytd !== null && album.ytdCount < album.trackCount
+                    ? `<small style="display:block;">${album.ytdCount}/${album.trackCount} tracks</small>` : ''}
+            </td>
             <td style="vertical-align:middle;color:${barColor};font-weight:700;">${album.pctDaily.toFixed(1)}%</td>
             ${eoyCell}
             ${milestoneCell}
@@ -1227,6 +1235,9 @@ async function initStreamsDashboard() {
                 return id === 'Orphan'; // fallback to orphan if no other album matched
             });
 
+            const tracked = albumTracks.filter(t => Number.isFinite(t.ytd));
+            const ytd = tracked.length ? tracked.reduce((sum, t) => sum + t.ytd, 0) : null;
+
             // Sum up track projections
             const eoyProjected = albumTracks.reduce((sum, t) => sum + t.eoyProjected, 0);
             const albumProjectedDaily = albumTracks.reduce((sum, t) => sum + t.milestone.projectedDaily, 0);
@@ -1248,6 +1259,9 @@ async function initStreamsDashboard() {
                 year: albumMetData[id].year,
                 total: album.total,
                 daily: album.daily,
+                ytd,
+                ytdCount: tracked.length,
+                trackCount: albumTracks.length,
                 real7d,
                 pctDaily,
                 eoyProjected,
