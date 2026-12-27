@@ -19,7 +19,8 @@ const CURRENT_YEAR = new Date().getFullYear();
 // https://web.archive.org/web/20260101224329id_/https://kworb.net/spotify/artist/31TPClRtHm23RisEBtV3X7_songs.html
 const YTD_2026_BASELINE = {
     date: '2026-01-01',
-    career_total: 16_687_312_167,
+    // Kworb + Not A Bad Thing (Radio Edit) + second 4 Minutes recording
+    career_total: 16_687_312_167 + 118_000_000 + 83_800_000,
     tracks: {
         "6JV2JOEocMgcZxYSZelKcc": ["CAN'T STOP THE FEELING! (from DreamWorks Animation's \"TROLLS\")", 1997165198],
         "4rHZZAmHpZrA3iH5zx8frV": ["Mirrors", 1404622163],
