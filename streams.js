@@ -467,11 +467,8 @@ function getCleanSnapshotDelta(liveStats, snapshot, days) {
     return Math.round((liveStats.TotalDaily || 3000000) * days);
 }
 
-function getCleanYTDDelta(liveStats) {
-    return liveStats.tracks.reduce((sum, track) => {
-        const start = getTrackYTDBaseline(track.title, track.spotifyId);
-        return start === null ? sum : sum + Math.max(0, track.total - start);
-    }, 0);
+function getCatalogYTDDelta(liveStats) {
+    return liveStats.TotalSpotify - YTD_2026_BASELINE.career_total;
 }
 
 function getUTCDateString(daysAgo = 0) {
@@ -604,7 +601,7 @@ function renderEOYProjection(liveStats, snap7, snap30) {
 
     const careerTotal = liveStats.TotalSpotify;
     const ytdDays     = getYTDDaysElapsed();
-    const ytdDelta    = getCleanYTDDelta(liveStats);
+    const ytdDelta    = getCatalogYTDDelta(liveStats);
 
     // Year progress
     const now      = new Date();
@@ -1340,15 +1337,11 @@ async function initStreamsDashboard() {
         // YTD: statik baseline
         const ytdEl     = document.getElementById('jt-ytd-growth');
         const ytdStatus = document.getElementById('snapytd-status');
-        const ytdDelta  = getCleanYTDDelta(liveStats);
+        const ytdDelta  = getCatalogYTDDelta(liveStats);
         const ytdDays   = getYTDDaysElapsed();
         if (ytdEl) { ytdEl.textContent = '+' + ytdDelta.toLocaleString('en-US'); ytdEl.classList.remove('loading'); }
         if (ytdStatus) {
-            const matched = liveStats.tracks.filter(t => {
-                const start = getTrackYTDBaseline(t.title, t.spotifyId);
-                return start !== null && t.total >= start;
-            }).length;
-            ytdStatus.textContent = `Since Jan 1 · ${matched} matched recordings · ~${Math.round(ytdDelta / ytdDays).toLocaleString()}/day avg`;
+            ytdStatus.textContent = `Catalog change since Jan 1 · base ${YTD_2026_BASELINE.career_total.toLocaleString('en-US')} · ~${Math.round(ytdDelta / ytdDays).toLocaleString()}/day avg`;
             ytdStatus.classList.add('ok');
         }
 
