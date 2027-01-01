@@ -478,11 +478,10 @@
         "UK": "3x Platinum",
         "Brazil": "3x Diamond",
         "Germany": {
-          "level": "1x Platinum",
-          "units": 300000,
+          "level": "3x Gold",
+          "units": 900000,
           "metric": "sales_equivalent",
-          "certified_at": "2013",
-          "threshold_basis": "Awarded 2013 → singles scale 2003–2014 (Platin 300,000)"
+          "threshold_basis": "Chartmasters reports 900,000 units from sales and streams."
         },
         "Australia": "3x Platinum",
         "Canada": "3x Platinum",
