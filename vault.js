@@ -86,7 +86,7 @@ const ALBUM_COVERS = {
 let vaultData = { songs: [], albums: [] };
 let nsyncAwards = null;
 let jtData = null; // For base data.json including youtubeVideoIds and Orphan
-let liveStreams = { TotalSpotify: 0, tracks: {}, albums: {}, songs: {}, titles: {}, ids: [] };
+let liveStreams = { albumRows: [], TotalSpotify: 0, tracks: {}, albums: {}, songs: {}, titles: {}, ids: [] };
 // Vault albümü başına sertifika video toplamı (bkz. albumCertVideoIds)
 const VAULT_ALBUM_YT = {};
 let computedData = { songs: [], albums: [], nonSingles: [] };
@@ -132,6 +132,7 @@ async function fetchLiveStreams() {
         const doc = parser.parseFromString(html, 'text/html');
         
         const rows = doc.querySelectorAll('table.addpos tbody tr');
+        liveStreams.albumRows = [];
         rows.forEach(row => {
             const cols = row.querySelectorAll('td');
             if (cols.length >= 3) {
@@ -148,6 +149,7 @@ async function fetchLiveStreams() {
                 const idMatch = (cols[0].querySelector('a')?.getAttribute('href') || '')
                     .match(/track\/([A-Za-z0-9]{22})/);
                 if (idMatch) liveStreams.ids.push(idMatch[1]);
+                liveStreams.albumRows.push({ title, id: idMatch?.[1], total: val });
 
                 // Album grouping logic
                 const map = typeof SONG_TO_ALBUM_MAP !== 'undefined' ? SONG_TO_ALBUM_MAP : {};
@@ -509,6 +511,72 @@ function resolveExtraTrackSales(album) {
     return x.value;
 }
 
+// US album eligibility only. Keep the full catalog for single awards and stream charts.
+// Standard recordings plus the additional recordings on deluxe editions.
+// https://www.legacyrecordings.com/releases/futuresex-lovesounds-deluxe-edition-cd-dvd-digipak/
+const RIAA_ALBUM_EDITIONS = {
+    'Justified': {
+        standard: ["Señorita", "Like I Love You", "(Oh No) What You Got", "Take It From Here",
+            "Cry Me a River", "Rock Your Body", "Nothin' Else", "Last Night", "Still On My Brain",
+            "(And She Said) Take Me Now", "Right For Me", "Let's Take a Ride", "Never Again"]
+    },
+    'FutureSex/LoveSounds': {
+        standard: ["FutureSex / LoveSound", "SexyBack", "Sexy Ladies", "Medley: Let Me Talk to You / My Love",
+            "LoveStoned / I Think She Knows Interlude", "What Goes Around.../...Comes Around (Interlude)",
+            "Chop Me Up", "Damn Girl", "Summer Love", "Set the Mood Prelude / Until the End of Time",
+            "Losing My Way", "(Another Song) All Over Again"],
+        deluxe: ["Medley: Sexy Ladies / Let Me Talk to You (Prelude)", "My Love",
+            "Medley: Summer Love / Set the Mood (Prelude)", "Until the End of Time",
+            "Until the End of Time (with Beyoncé)",
+            "SexyBack (feat. Missy Elliott & Timbaland) - DJ Wayne Williams Ol' Skool Remix",
+            "Sexy Ladies (feat. 50 Cent) - Remix"]
+    },
+    'The 20/20 Experience': {
+        standard: ["Pusher Love Girl", "Suit & Tie", "Don't Hold the Wall", "Strawberry Bubblegum",
+            "Tunnel Vision", "Spaceship Coupe", "That Girl", "Let the Groove Get In", "Mirrors", "Blue Ocean Floor"],
+        deluxe: ["Dress On", "Body Count"]
+    },
+    'The 20/20 Experience – 2 of 2': {
+        standard: ["Gimme What I Don't Know (I Want)", "True Blood", "Cabaret", "TKO", "Take Back the Night",
+            "Murder", "Drink You Away", "You Got It On", "Amnesia", "Only When I Walk Away", "Not a Bad Thing"],
+        deluxe: ["Blindness", "Electric Lady"]
+    },
+    'Man of the Woods': {
+        standard: ["Filthy", "Midnight Summer Jam", "Sauce", "Man of the Woods", "Higher Higher", "Wave",
+            "Supplies", "Morning Light", "Say Something", "Hers (interlude)", "Flannel", "Montana",
+            "Breeze Off the Pond", "Livin' Off the Land", "The Hard Stuff", "Young Man"]
+    },
+    'Everything I Thought It Was': {
+        standard: ["Memphis", "F**kin' Up The Disco", "No Angels", "Play", "Technicolor", "Drown", "Liar",
+            "Infinity Sex", "Love & War", "Sanctified", "My Favorite Drug", "Flame", "Imagination",
+            "What Lovers Do", "Selfish", "Alone", "Paradise", "Conditions"]
+    }
+};
+
+function riaaRecordingKey(title) {
+    // Remove a trailing credit only. Preserve version names, medleys and remix credits.
+    return normalizeKworbTitle(title).replace(/\s*\(feat\. [^()]+\)$/, '')
+        .replace(/[’]/g, "'").replace(/…/g, '...').replace(/\s*\/\s*/g, '/');
+}
+
+function riaaAlbumKeys(albumId) {
+    const { standard = [], deluxe = [] } = RIAA_ALBUM_EDITIONS[albumId] || {};
+    return new Set([...standard, ...deluxe].map(riaaRecordingKey));
+}
+
+function riaaAlbumRecordings(albumId, rows) {
+    const allowed = riaaAlbumKeys(albumId);
+    const recordings = new Map();
+    const seenIds = new Set();
+    for (const { title, id, total } of rows) {
+        const key = riaaRecordingKey(title);
+        if (!allowed.has(key) || (id && seenIds.has(id))) continue;
+        if (id) seenIds.add(id);
+        recordings.set(key, Math.max(recordings.get(key) || 0, total));
+    }
+    return recordings;
+}
+
 function calculateUSALive(item, type = 'song') {
     const pureSalesUS = item.pure_sales_us || 0;
     
@@ -546,7 +614,8 @@ function calculateUSALive(item, type = 'song') {
         const totalUSStreams = usAudio + usVideo;
         return Math.floor((totalUSStreams / 150) + pureSalesUS);
     } else {
-        const globalSpot = liveStreams.albums[item.id] || 0;
+        const recordings = riaaAlbumRecordings(item.id, liveStreams.albumRows);
+        const globalSpot = [...recordings.values()].reduce((sum, count) => sum + count, 0);
         const usAudio = (globalSpot * ARTIST_RATIO) * effectiveUSShare;
         
         let ytViews = 0;
@@ -563,24 +632,37 @@ function calculateUSALive(item, type = 'song') {
         // stream'leri albüm toplamında zaten dönem payıyla var. Video yalnızca
         // şarkının klibi albümün sertifika video listesindeyse düzeltilir.
         const albumYtIds = new Set(albumCertVideoIds(item.id));
+        const allowed = riaaAlbumKeys(item.id);
+        const songsByRecording = new Map();
+        for (const song of vaultData.songs) {
+            if (song.album_id !== item.id) continue;
+            const title = {
+                'What Goes Around': 'What Goes Around.../...Comes Around (Interlude)',
+                'LoveStoned': 'LoveStoned / I Think She Knows Interlude'
+            }[song.title] || song.title;
+            const key = riaaRecordingKey(title);
+            if (!allowed.has(key)) continue;
+            const previous = songsByRecording.get(key);
+            if (!previous || (song.pure_sales_us || 0) > (previous.pure_sales_us || 0)) {
+                songsByRecording.set(key, song);
+            }
+        }
         let measuredDelta = 0;
-        vaultData.songs.forEach(s => {
-            if (s.album_id !== item.id) return;
+        let albumTrackSales = 0;
+        songsByRecording.forEach((s, key) => {
+            albumTrackSales += s.pure_sales_us || 0;
             const measured = resolveUSShare(s);
             if (measured === null) return;
             const songIds = filterCertVideoIds((s.streams && s.streams.youtubeVideoIds) || s.youtubeVideoIds);
             const videoInAlbum = songIds.length > 0 && songIds.every(id => albumYtIds.has(id));
             const yt = videoInAlbum ? (liveStreams.songs[s.id] || 0) : 0;
-            measuredDelta += (getTrackSpotify(s.title) * ARTIST_RATIO + yt) * (measured - effectiveUSShare);
+            const audio = recordings.get(key) || 0;
+            measuredDelta += (audio * ARTIST_RATIO + yt) * (measured - effectiveUSShare);
         });
 
         // RIAA Album Formula: (Total US Streams / 1500) + Pure Sales + (Track Sales / 10)
         const sea = (usAudio + usVideo + measuredDelta) / 1500;
         
-        let albumTrackSales = 0;
-        vaultData.songs.forEach(s => {
-            if (s.album_id === item.id) albumTrackSales += (s.pure_sales_us || 0);
-        });
         // Vault'ta satırı olmayan albüm şarkıları (bkz. resolveExtraTrackSales)
         albumTrackSales += resolveExtraTrackSales(item);
         const tea = albumTrackSales / 10;
